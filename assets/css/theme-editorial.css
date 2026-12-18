@@ -1,0 +1,477 @@
+/* Design 2 — Editorial
+   The résumé as a carefully typeset document. Three columns:
+   dates in the left margin, the text in a readable measure,
+   and the measurable results set as notes in the right margin. */
+
+@media screen {
+    .theme-editorial {
+        --paper: #ffffff;
+        --ink: #1d232b;
+        --muted: #5f6670;
+        --note: #1f5e4a;
+        --note-soft: #e4efe9;
+        --rule: #e3e6e9;
+        --cols: 10rem minmax(0, 38rem) 12.5rem;
+        --gap: 2.75rem;
+        font-family: "Literata", Charter, Georgia, serif;
+        font-optical-sizing: auto;
+        color: var(--ink);
+        background: var(--paper);
+        scroll-behavior: smooth;
+    }
+
+    .theme-editorial body {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+    }
+
+    .theme-editorial ::selection {
+        background: var(--note-soft);
+    }
+
+    .theme-editorial a {
+        color: inherit;
+        text-decoration-color: color-mix(in srgb, var(--note) 55%, transparent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+
+    .theme-editorial a:hover {
+        color: var(--note);
+        text-decoration-color: currentColor;
+    }
+
+    .theme-editorial :focus-visible {
+        outline: 2px solid var(--note);
+        outline-offset: 3px;
+    }
+
+    .ed-page {
+        max-width: calc(10rem + 38rem + 12.5rem + 2 * 2.75rem + 4rem);
+        margin: 0 auto;
+        padding: 1.5rem 2rem 4rem;
+    }
+
+    /* ---------- toolbar: quiet text links */
+    .theme-editorial .r-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.4rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .theme-editorial .r-tool {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        color: var(--muted);
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-underline-offset: 0.25em;
+    }
+
+    .theme-editorial .r-tool:hover {
+        color: var(--note);
+        text-decoration-color: currentColor;
+    }
+
+    /* ---------- shared three-column grid */
+    .theme-editorial .r-header,
+    .theme-editorial .r-section,
+    .theme-editorial .r-footer {
+        display: grid;
+        grid-template-columns: var(--cols);
+        column-gap: var(--gap);
+    }
+
+    .theme-editorial .r-header > *,
+    .theme-editorial .r-section > *,
+    .theme-editorial .r-footer > * {
+        grid-column: 2;
+    }
+
+    /* ---------- header */
+    .theme-editorial .r-header {
+        padding: 5rem 0 3.5rem;
+    }
+
+    .theme-editorial .r-name {
+        grid-column: 2 / 4;
+        font-size: clamp(2.6rem, 6vw, 4.2rem);
+        font-weight: 300;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+    }
+
+    .theme-editorial .r-title {
+        grid-column: 2 / 4;
+        margin-top: 1rem;
+        font-size: 1.3rem;
+        font-style: italic;
+        line-height: 1.4;
+    }
+
+    .theme-editorial .r-tagline {
+        grid-column: 2 / 4;
+        margin-top: 0.4rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+    }
+
+    .theme-editorial .r-contact {
+        grid-column: 2 / 4;
+        list-style: none;
+        padding: 0;
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.6rem;
+        font-size: 0.95rem;
+    }
+
+    .theme-editorial .r-contact__item--location {
+        width: 100%;
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    .theme-editorial .r-contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .theme-editorial .r-contact .r-icon {
+        color: var(--note);
+    }
+
+    /* ---------- sections */
+    .theme-editorial .r-section {
+        padding-top: 3.25rem;
+    }
+
+    .theme-editorial .r-section__title {
+        grid-column: 2;
+        font-size: 1.55rem;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+    }
+
+    .theme-editorial .r-summary {
+        font-size: 1.25rem;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    .theme-editorial .r-section--summary {
+        padding-top: 0;
+    }
+
+    .theme-editorial .r-section--summary .r-section__title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    /* ---------- jobs, education, projects use the page grid (subgrid) */
+    .theme-editorial .r-jobs,
+    .theme-editorial .r-projects,
+    .theme-editorial .r-skills {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        row-gap: 2.4rem;
+    }
+
+    .theme-editorial .r-job,
+    .theme-editorial .r-edu,
+    .theme-editorial .r-project {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: start;
+    }
+
+    .theme-editorial .r-job__head {
+        display: contents;
+    }
+
+    .theme-editorial .r-job__role,
+    .theme-editorial .r-edu__degree,
+    .theme-editorial .r-project__name {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .theme-editorial .r-job__org,
+    .theme-editorial .r-edu__school {
+        grid-column: 2;
+        grid-row: 2;
+        font-style: italic;
+    }
+
+    .theme-editorial .r-job__note,
+    .theme-editorial .r-job__contract {
+        color: var(--muted);
+    }
+
+    .theme-editorial .r-job__when,
+    .theme-editorial .r-edu__when {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        text-align: right;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--muted);
+        padding-top: 0.2rem;
+    }
+
+    .theme-editorial .r-job__dates {
+        display: block;
+        color: var(--ink);
+    }
+
+    .theme-editorial .r-job__when .r-sep,
+    .theme-editorial .r-edu__when .r-sep {
+        display: none;
+    }
+
+    .theme-editorial .r-job__place {
+        display: block;
+        font-style: italic;
+    }
+
+    .theme-editorial .r-job__highlight {
+        grid-column: 3;
+        grid-row: 1 / span 4;
+        padding: 0.15rem 0 0.15rem 0.9rem;
+        border-left: 2px solid var(--note);
+        color: var(--note);
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.45;
+        margin-top: 0.25rem;
+    }
+
+    .theme-editorial .r-job__points {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0.7rem;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .theme-editorial .r-job__points li {
+        position: relative;
+        padding-left: 1.2rem;
+    }
+
+    .theme-editorial .r-job__points li + li {
+        margin-top: 0.45rem;
+    }
+
+    .theme-editorial .r-job__points li::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: var(--muted);
+    }
+
+    .theme-editorial .r-tech {
+        grid-column: 2;
+        margin-top: 0.7rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+    }
+
+    .theme-editorial .r-tech__label {
+        font-style: italic;
+    }
+
+    /* projects */
+    .theme-editorial .r-project__link {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 0.92rem;
+        word-break: break-all;
+    }
+
+    .theme-editorial .r-project__desc {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0.5rem;
+    }
+
+    .theme-editorial .r-project .r-tech {
+        grid-row: 4;
+    }
+
+    .theme-editorial .r-project__media {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0.75rem 0 0.25rem;
+    }
+
+    .theme-editorial .r-project__media img {
+        border: 1px solid var(--rule);
+    }
+
+    /* skills: group names in the left margin, items as running text */
+    .theme-editorial .r-skills {
+        row-gap: 0.9rem;
+    }
+
+    .theme-editorial .r-skills__group {
+        display: contents;
+    }
+
+    .theme-editorial .r-skills__name {
+        grid-column: 1;
+        text-align: right;
+        font-size: 0.9rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--muted);
+        padding-top: 0.15rem;
+    }
+
+    .theme-editorial .r-skills__list {
+        grid-column: 2;
+        list-style: none;
+        padding: 0;
+    }
+
+    .theme-editorial .r-skills__list li {
+        display: inline;
+    }
+
+    .theme-editorial .r-skills__list li:not(:last-child)::after {
+        content: ", ";
+    }
+
+    .theme-editorial .r-langs {
+        list-style: none;
+        padding: 0;
+    }
+
+    .theme-editorial .r-lang__level {
+        font-style: italic;
+        color: var(--muted);
+    }
+
+    /* footer */
+    .theme-editorial .r-footer {
+        margin-top: 4rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+}
+
+/* Narrower: results move from the right margin into the text column */
+@media screen and (max-width: 1120px) {
+    .theme-editorial {
+        --cols: 9rem minmax(0, 38rem) 0;
+        --gap: 2.25rem;
+    }
+
+    .theme-editorial .r-job__highlight {
+        grid-column: 2;
+        grid-row: auto;
+        justify-self: start;
+        margin-top: 0.6rem;
+        order: 0;
+    }
+
+    .theme-editorial .r-job .r-job__highlight {
+        grid-row: 3;
+    }
+
+    .theme-editorial .r-job .r-job__points {
+        grid-row: 4;
+    }
+
+    .theme-editorial .r-project .r-job__highlight {
+        grid-row: 3;
+    }
+
+    .theme-editorial .r-project .r-project__desc {
+        grid-row: 4;
+    }
+
+    .theme-editorial .r-project .r-tech {
+        grid-row: 5;
+    }
+}
+
+/* Phones: one column, dates under the company */
+@media screen and (max-width: 720px) {
+    .theme-editorial {
+        --cols: minmax(0, 1fr);
+        --gap: 0;
+    }
+
+    .ed-page {
+        padding: 1rem 1.25rem 3rem;
+    }
+
+    .theme-editorial .r-toolbar {
+        justify-content: flex-start;
+    }
+
+    .theme-editorial .r-header {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .theme-editorial .r-header > *,
+    .theme-editorial .r-section > *,
+    .theme-editorial .r-footer > *,
+    .theme-editorial .r-name,
+    .theme-editorial .r-title,
+    .theme-editorial .r-contact,
+    .theme-editorial .r-section__title,
+    .theme-editorial .r-job > *,
+    .theme-editorial .r-job__head > *,
+    .theme-editorial .r-edu > *,
+    .theme-editorial .r-project > *,
+    .theme-editorial .r-skills__name,
+    .theme-editorial .r-skills__list,
+    .theme-editorial .r-tech {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .theme-editorial .r-job__when,
+    .theme-editorial .r-edu__when {
+        text-align: left;
+        padding-top: 0;
+    }
+
+    .theme-editorial .r-job__dates,
+    .theme-editorial .r-job__place {
+        display: inline;
+    }
+
+    .theme-editorial .r-job__when .r-sep,
+    .theme-editorial .r-edu__when .r-sep {
+        display: inline;
+    }
+
+    .theme-editorial .r-skills__name {
+        text-align: left;
+        padding-top: 0.6rem;
+    }
+
+    .theme-editorial .r-summary {
+        font-size: 1.12rem;
+    }
+}

@@ -1,0 +1,186 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "João Victor da Silva – Data Analyst & Analytics Engineer",
+    "description": "Résumé of João Victor da Silva, Data Analyst and Analytics Engineer: Power BI, SQL, Snowflake, Databricks, Python and data automation."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "switch_language": "Português",
+    "switch_language_short": "PT",
+    "print": "Print or save as PDF",
+    "download_pdf": "Download PDF",
+    "other_designs": "Other designs",
+    "present": "Present",
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "summary": "Summary",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "languages": "Languages",
+    "projects": "Projects",
+    "contact": "Contact",
+    "technologies": "Technologies",
+    "career_chart": "Career at a glance",
+    "career_chart_hint": "Select a bar to jump to that role.",
+    "filter_hint": "Select a skill to see where it was used.",
+    "filter_status": "Roles that used {skill}: {count}",
+    "filter_clear": "Show all roles",
+    "online_note": "Images and the interactive version: {url}",
+    "query_comment": "career, most recent first",
+    "query_columns": ["role", "company", "period"],
+    "scheme_dark": "Dark mode",
+    "scheme_light": "Light mode",
+    "rows": "rows",
+    "footer": "Built from a single JSON file; print this page for the classic version."
+  },
+  "person": {
+    "name": "João Victor da Silva",
+    "title": "Data Analyst & Analytics Engineer · Business Intelligence",
+    "tagline": "Power BI (DAX) · Advanced SQL · Snowflake · Databricks · Python · ETL & Automation",
+    "location": "Curitiba, Brazil · Open to remote",
+    "contacts": [
+      {"kind": "email", "label": "joao.victor.data@gmail.com", "href": "mailto:joao.victor.data@gmail.com"},
+      {"kind": "phone", "label": "+55 41 98771-7906", "href": "tel:+5541987717906"},
+      {"kind": "linkedin", "label": "linkedin.com/in/joao-victor-silva", "href": "https://www.linkedin.com/in/joao-victor-silva/"},
+      {"kind": "github", "label": "github.com/Jualns", "href": "https://github.com/Jualns"}
+    ]
+  },
+  "summary": "Data Analyst and Analytics Engineer with 5 years of experience turning raw data into reliable data models, dashboards and automated pipelines for finance, operations, R&D and HR. I currently support executive reporting for ExxonMobil with Snowflake, Databricks, Power BI and Tableau. Before that, I built the annual budget model and board-meeting dashboards at GPC Química and worked as a remote contractor for U.S. companies. With a degree in Applied Mathematics, I focus on measurable automation results, such as a 98% cut in lab-analysis processing time and two days of manual work saved every week.",
+  "experience": [
+    {
+      "role": "Business Intelligence & Analytics Specialist",
+      "company": "ExxonMobil",
+      "company_note": "via Pantheon Inc.",
+      "contract": "Contract",
+      "location": "Remote",
+      "start": "2026-07",
+      "end": null,
+      "kind": "data",
+      "points": [
+        "Build executive dashboards and analytical processes that support strategic decisions across a global organization.",
+        "Design and maintain data models in Snowflake and Databricks, with a focus on data quality, automation and reliable reporting.",
+        "Develop and optimize Power BI and Tableau reports that turn complex data into clear, actionable insights for business stakeholders.",
+        "Run user acceptance testing (UAT) to validate data accuracy and report behavior before each delivery.",
+        "Apply AI models to speed up analytical workflows and insight generation."
+      ],
+      "tech": ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "data modeling", "data quality", "UAT", "AI"]
+    },
+    {
+      "role": "Data Analyst",
+      "company": "MD Integrations",
+      "contract": "Contract",
+      "location": "Remote (U.S.)",
+      "start": "2026-03",
+      "end": "2026-06",
+      "kind": "data",
+      "points": [
+        "Built and optimized scalable data models, SQL pipelines and dashboards, enabling reliable, high-performance analytics.",
+        "Monitored data quality and performance across the BI layer, proactively troubleshooting and resolving data issues.",
+        "Partnered with cross-functional leaders to define core business KPIs and deliver insights for strategic decisions."
+      ],
+      "tech": ["Snowflake", "PostgreSQL", "advanced SQL", "data modeling", "ETL", "data quality", "KPI definition"]
+    },
+    {
+      "role": "Business Intelligence Analyst",
+      "company": "GPC Química",
+      "location": "Araucária, Brazil",
+      "start": "2024-08",
+      "end": "2026-03",
+      "kind": "data",
+      "highlight": "≈2 days of manual work saved per week",
+      "points": [
+        "Built the company’s annual budget model, combining SQL data pipelines and Power BI dashboards to give real-time visibility into business performance.",
+        "Delivered financial and operational analyses for the executive team: income statement modeling, cash flow forecasts and project feasibility studies that guided investment priorities.",
+        "Automated and standardized short-term revenue and sales forecasting, improving accuracy and cutting preparation time for business reviews.",
+        "Implemented automated ETL workflows that eliminated repetitive manual work, saving about two days per week and increasing data reliability.",
+        "Created financial dashboards and data-storytelling visuals that became key tools in board meetings."
+      ],
+      "tech": ["Power BI (DAX)", "SQL Server", "Snowflake", "Databricks", "PySpark", "Scala", "SAS", "Tableau", "ETL", "forecasting", "financial analysis"]
+    },
+    {
+      "role": "Data Scientist",
+      "company": "GPC Química",
+      "location": "Araucária, Brazil",
+      "start": "2023-10",
+      "end": "2024-08",
+      "kind": "data",
+      "highlight": "−98% NIR processing time",
+      "points": [
+        "Redesigned the NIR (near-infrared spectroscopy) analysis workflow with statistical methods, cutting processing time by 98% and speeding up sample validation.",
+        "Developed AI models that automated routine lab steps, reducing manual effort by 10% and improving data consistency across experiments.",
+        "Applied Design of Experiments (DoE) to accelerate the validation of new resins and make R&D more efficient."
+      ],
+      "tech": ["Python", "PySpark", "Databricks", "ETL", "machine learning", "Design of Experiments", "process optimization"]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Brick Abode",
+      "contract": "Contract",
+      "location": "Remote (U.S.)",
+      "start": "2022-04",
+      "end": "2023-03",
+      "kind": "software",
+      "highlight": "−50% transaction processing time",
+      "points": [
+        "Developed features, automation and reliability improvements for the Epic Cash cryptocurrency platform, written in Rust.",
+        "Fixed critical failures, including coins lost from wallets during software upgrades, and added automated tests to prevent regressions.",
+        "Cut transaction processing time by 50% by removing bottlenecks in multithreaded wallet operations."
+      ],
+      "tech": ["Rust", "concurrency", "test automation (Cucumber)", "blockchain", "Git/GitHub", "log analysis"]
+    },
+    {
+      "role": "Data Analyst, People Analytics",
+      "company": "Tereos",
+      "location": "Brazil",
+      "start": "2021-08",
+      "end": "2022-04",
+      "kind": "data",
+      "points": [
+        "Developed turnover KPIs and automated data workflows, with email alerts, giving HR leaders real-time visibility into workforce trends and attrition risk.",
+        "Built Power Apps applications to monitor performance indicators and attrition risk, enabling faster responses.",
+        "Led the migration of Tableau reports to Power BI, improving report governance and usability for HR managers."
+      ],
+      "tech": ["Power BI", "Power Apps", "Tableau", "Databricks", "Scala", "SQLite", "ETL", "predictive analytics"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. in Applied Mathematics",
+      "school": "Federal University of Paraná (UFPR)",
+      "school_short": "UFPR",
+      "location": "Curitiba, Brazil",
+      "start": "2018-02",
+      "end": "2024-11",
+      "date_format": "year",
+      "kind": "education"
+    }
+  ],
+  "skills": [
+    {"group": "BI & Visualization", "items": ["Power BI (DAX, Power Query)", "Tableau", "Power Apps", "Streamlit", "Advanced Excel", "Data storytelling", "KPI design"]},
+    {"group": "Data Engineering", "items": ["SQL (SQL Server, PostgreSQL)", "Snowflake", "Databricks", "PySpark", "ETL / ELT pipelines", "Data modeling (star schema)", "Data quality", "Git"]},
+    {"group": "Programming", "items": ["Python (pandas, scikit-learn)", "R", "Scala", "Rust"]},
+    {"group": "Statistics & Machine Learning", "items": ["Statistical analysis", "Exploratory data analysis", "Forecasting", "A/B testing", "Design of Experiments", "Machine learning (TensorFlow, XGBoost)", "AI integration"]}
+  ],
+  "languages": [
+    {"name": "Portuguese", "level": "Native"},
+    {"name": "English", "level": "Fluent"}
+  ],
+  "projects": [
+    {
+      "name": "Power BI: Personal Weight Analysis",
+      "image": "images/project/demo-personal-health.gif",
+      "image_alt": "Animated demo of the Power BI weight analysis report",
+      "description": "Personal Power BI report that tracks body-weight trends over time, with period-over-period variation, before/after-workout comparisons in box plots and filters by training time, time of day and weekday.",
+      "tech": ["Power BI", "DAX (time intelligence)", "Power Query"]
+    },
+    {
+      "name": "AI for Breast Cancer Image Classification",
+      "url": "https://github.com/Jualns/Neoplasia-Image-Classification",
+      "url_label": "github.com/Jualns/Neoplasia-Image-Classification",
+      "highlight": "≈50% more efficient screening",
+      "description": "Built, together with physicians and medical researchers, a neural network that identifies regions with a high density of cancer cells in histological images of breast tissue. By prioritizing images for expert review, the model reduced manual screening time and made the diagnostic workflow nearly 50% more efficient.",
+      "tech": ["Python", "TensorFlow", "OpenCV", "scikit-learn", "Google Colab"]
+    }
+  ]
+}
