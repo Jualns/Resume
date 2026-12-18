@@ -1,0 +1,735 @@
+/* Design 3 — Query
+   An analytics engineer's résumé opens the way their day does: a query and
+   its result. The result table is the career summary; below, the skills
+   act as a filter over the roles. Light and dark modes. */
+
+@media screen {
+    .theme-query {
+        --bg: #f4f6f7;
+        --surface: #ffffff;
+        --code: #eef1f3;
+        --ink: #17212b;
+        --muted: #5b6875;
+        --line: #dbe1e6;
+        --accent: #0a776b;
+        --accent-ink: #ffffff;
+        --accent-soft: #dff1ee;
+        --kw: #9c520a;
+        --comment: #77848f;
+        color-scheme: light;
+        font-family: "Geist", "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+    }
+
+    .theme-query[data-scheme="dark"] {
+        --bg: #0f1820;
+        --surface: #15212c;
+        --code: #111c25;
+        --ink: #e3e9ef;
+        --muted: #95a3b0;
+        --line: #26343f;
+        --accent: #4cc2b1;
+        --accent-ink: #0f1820;
+        --accent-soft: #173a3a;
+        --kw: #efb35c;
+        --comment: #6e7f8c;
+        color-scheme: dark;
+    }
+
+    .theme-query body {
+        font-size: 1rem;
+        line-height: 1.6;
+        background: var(--bg);
+    }
+
+    .theme-query a {
+        color: inherit;
+        text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+        text-underline-offset: 0.2em;
+    }
+
+    .theme-query a:hover {
+        color: var(--accent);
+    }
+
+    .theme-query :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 3px;
+    }
+
+    .theme-query code,
+    .theme-query pre,
+    .r-query__result th,
+    .r-query__meta,
+    .r-filter,
+    .r-skill__count {
+        font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+
+    /* ---------- top bar */
+    .q-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.6rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .q-nav {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .q-nav ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: 0.25rem 1.25rem;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+    }
+
+    .q-nav a {
+        text-decoration: none;
+        color: var(--muted);
+    }
+
+    .q-nav a:hover {
+        color: var(--ink);
+    }
+
+    .theme-query .r-toolbar {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .theme-query .r-tool {
+        appearance: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.82rem;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .theme-query .r-tool:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .theme-query .r-tool--print {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .theme-query .r-tool--print:hover {
+        color: var(--accent-ink);
+        filter: brightness(1.08);
+    }
+
+    .q-scheme__light,
+    .theme-query[data-scheme="dark"] .q-scheme__dark {
+        display: none;
+    }
+
+    .theme-query[data-scheme="dark"] .q-scheme__light {
+        display: inline;
+    }
+
+    /* ---------- hero: identity + query */
+    .q-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 3rem;
+        align-items: start;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 3rem;
+    }
+
+    .theme-query .r-name {
+        font-size: clamp(2.2rem, 4.4vw, 3.1rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+    }
+
+    .theme-query .r-title {
+        margin-top: 0.9rem;
+        font-size: 1.15rem;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .theme-query .r-tagline {
+        margin-top: 0.4rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    .theme-query .r-contact {
+        list-style: none;
+        padding: 0;
+        margin-top: 1.6rem;
+        display: grid;
+        gap: 0.4rem;
+        font-size: 0.93rem;
+    }
+
+    .theme-query .r-contact__item--location {
+        color: var(--muted);
+    }
+
+    .theme-query .r-contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+    }
+
+    .theme-query .r-contact a:hover span {
+        text-decoration: underline;
+    }
+
+    .theme-query .r-contact .r-icon {
+        color: var(--accent);
+    }
+
+    .r-query {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .r-query__sql {
+        margin: 0;
+        padding: 1.1rem 1.35rem;
+        background: var(--code);
+        border-bottom: 1px solid var(--line);
+        font-size: 0.86rem;
+        line-height: 1.65;
+        overflow-x: auto;
+        white-space: pre;
+    }
+
+    .q-k {
+        color: var(--kw);
+        font-weight: 500;
+    }
+
+    .q-c {
+        color: var(--comment);
+    }
+
+    .r-query__result {
+        overflow-x: auto;
+    }
+
+    .r-query__result table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    .r-query__result th {
+        text-align: left;
+        font-weight: 400;
+        font-size: 0.76rem;
+        color: var(--muted);
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .r-query__result td {
+        padding: 0.55rem 1rem;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+    }
+
+    .r-query__result tr:first-child td {
+        border-top: 0;
+    }
+
+    .r-query__result td:first-child a {
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .r-query__result td:first-child a:hover {
+        text-decoration: underline;
+    }
+
+    .r-query__period {
+        white-space: nowrap;
+        color: var(--muted);
+    }
+
+    .r-query__result tbody tr {
+        animation: q-row 360ms ease-out both;
+    }
+
+    .r-query__result tbody tr:nth-child(2) { animation-delay: 60ms; }
+    .r-query__result tbody tr:nth-child(3) { animation-delay: 120ms; }
+    .r-query__result tbody tr:nth-child(4) { animation-delay: 180ms; }
+    .r-query__result tbody tr:nth-child(5) { animation-delay: 240ms; }
+    .r-query__result tbody tr:nth-child(6) { animation-delay: 300ms; }
+
+    @keyframes q-row {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .r-query__meta {
+        padding: 0.5rem 1rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    /* ---------- main */
+    .q-main {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 1rem 1.5rem 2rem;
+    }
+
+    .theme-query .r-section {
+        max-width: 50rem;
+    }
+
+    .theme-query .r-section--summary { order: 1; }
+    .theme-query .r-section--skills { order: 2; }
+    .theme-query .r-section--experience { order: 3; }
+    .theme-query .r-section--education { order: 4; }
+    .theme-query .r-section--languages { order: 5; }
+    .theme-query .r-section--projects { order: 6; max-width: none; }
+
+    .theme-query .r-section__title {
+        font-size: 1.45rem;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        margin-bottom: 1.1rem;
+    }
+
+    .theme-query .r-summary {
+        font-size: 1.1rem;
+        line-height: 1.65;
+    }
+
+    /* skills as filters */
+    .r-filter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin: -0.25rem 0 1.25rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+
+    .r-filter__clear {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        font: inherit;
+    }
+
+    .theme-query .r-skills {
+        display: grid;
+        gap: 1.2rem;
+    }
+
+    .theme-query .r-skills__group {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 0.5rem 1.5rem;
+        align-items: start;
+    }
+
+    .theme-query .r-skills__name {
+        font-size: 0.92rem;
+        font-weight: 600;
+        padding-top: 0.3rem;
+    }
+
+    .theme-query .r-skills__list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .theme-query .r-skill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.22rem 0.65rem;
+        border: 1px dashed var(--line);
+        border-radius: 6px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+
+    .theme-query .r-skill--filter {
+        appearance: none;
+        cursor: pointer;
+        border-style: solid;
+        background: var(--surface);
+        color: var(--ink);
+    }
+
+    .theme-query .r-skill--filter:hover {
+        border-color: var(--accent);
+    }
+
+    .theme-query .r-skill--filter[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .r-skill__count {
+        font-size: 0.72rem;
+        color: var(--muted);
+    }
+
+    .r-skill--filter[aria-pressed="true"] .r-skill__count {
+        color: inherit;
+    }
+
+    /* jobs */
+    .theme-query .r-job {
+        position: relative;
+        padding: 1.5rem 0 1.5rem 0;
+        border-top: 1px solid var(--line);
+        transition: opacity 200ms ease, padding 200ms ease;
+    }
+
+    .theme-query .r-job:last-child {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .theme-query .r-job.is-dimmed {
+        opacity: 0.35;
+    }
+
+    .theme-query .r-job.is-match {
+        padding-left: 1.1rem;
+        box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .theme-query .r-job__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        align-items: baseline;
+    }
+
+    .theme-query .r-job__role {
+        font-size: 1.12rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .theme-query .r-job__org {
+        grid-column: 1;
+        color: var(--muted);
+    }
+
+    .theme-query .r-job__org {
+        font-weight: 500;
+    }
+
+    .theme-query .r-job__when {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        text-align: right;
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.5;
+    }
+
+    .theme-query .r-job__when .r-sep,
+    .theme-query .r-edu__when .r-sep {
+        display: none;
+    }
+
+    .theme-query .r-job__place {
+        display: block;
+    }
+
+    .theme-query .r-job__highlight {
+        display: inline-block;
+        margin-top: 0.6rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .theme-query[data-scheme="dark"] .r-job__highlight {
+        color: var(--ink);
+    }
+
+    .theme-query .r-job__points {
+        margin-top: 0.7rem;
+        padding-left: 1.1rem;
+    }
+
+    .theme-query .r-job__points li + li {
+        margin-top: 0.35rem;
+    }
+
+    .theme-query .r-job__points li::marker {
+        color: var(--muted);
+    }
+
+    .theme-query .r-tech {
+        margin-top: 0.7rem;
+        font-size: 0.86rem;
+        color: var(--muted);
+    }
+
+    .theme-query .r-tech__label {
+        color: var(--ink);
+        font-weight: 500;
+    }
+
+    /* education */
+    .theme-query .r-edu {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+    }
+
+    .theme-query .r-edu__degree {
+        font-size: 1.12rem;
+        font-weight: 600;
+    }
+
+    .theme-query .r-edu__school {
+        grid-column: 1;
+        color: var(--muted);
+    }
+
+    .theme-query .r-edu__when {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        text-align: right;
+        font-size: 0.86rem;
+        color: var(--muted);
+    }
+
+    .theme-query .r-edu__when .r-job__place {
+        display: block;
+    }
+
+    .theme-query .r-langs {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 2rem;
+    }
+
+    .theme-query .r-lang__level {
+        color: var(--muted);
+    }
+
+    /* projects */
+    .theme-query .r-projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .theme-query .r-project {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+    }
+
+    .theme-query .r-project__name {
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .theme-query .r-project__link {
+        font-size: 0.86rem;
+        word-break: break-all;
+    }
+
+    .theme-query .r-project .r-job__highlight {
+        align-self: flex-start;
+        margin: 0;
+    }
+
+    .theme-query .r-project .r-tech {
+        margin-top: 0;
+    }
+
+    .theme-query .r-project__media {
+        order: -1;
+        margin: -1.25rem -1.25rem 0.5rem;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+    }
+
+    .theme-query .r-footer {
+        max-width: 72rem;
+        margin: 2rem auto 0;
+        padding: 1.5rem 1.5rem 2.5rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+}
+
+/* System dark mode, unless the visitor picked light */
+@media screen and (prefers-color-scheme: dark) {
+    .theme-query:not([data-scheme="light"]) {
+        --bg: #0f1820;
+        --surface: #15212c;
+        --code: #111c25;
+        --ink: #e3e9ef;
+        --muted: #95a3b0;
+        --line: #26343f;
+        --accent: #4cc2b1;
+        --accent-ink: #0f1820;
+        --accent-soft: #173a3a;
+        --kw: #efb35c;
+        --comment: #6e7f8c;
+        color-scheme: dark;
+    }
+
+    .theme-query:not([data-scheme]) .q-scheme__dark {
+        display: none;
+    }
+
+    .theme-query:not([data-scheme]) .q-scheme__light {
+        display: inline;
+    }
+
+    .theme-query:not([data-scheme="light"]) .r-job__highlight {
+        color: var(--ink);
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .q-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding-top: 2.5rem;
+    }
+
+    .q-nav {
+        display: none;
+    }
+
+    .q-bar {
+        justify-content: flex-end;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .q-bar {
+        padding: 0.5rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .theme-query .r-toolbar {
+        flex: 1;
+    }
+
+    .theme-query .r-tool--designs,
+    .theme-query .r-tool--pdf {
+        display: none;
+    }
+
+    .theme-query .r-tool__long {
+        display: none;
+    }
+
+    .theme-query .r-tool__short {
+        display: inline;
+    }
+
+    .q-hero,
+    .q-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .r-query__result td:nth-child(2),
+    .r-query__result th:nth-child(2) {
+        display: none;
+    }
+
+    .theme-query .r-skills__group {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-query .r-job__head,
+    .theme-query .r-edu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-query .r-job__when,
+    .theme-query .r-edu__when {
+        grid-column: 1;
+        grid-row: auto;
+        text-align: left;
+    }
+
+    .theme-query .r-job__place,
+    .theme-query .r-edu__when .r-job__place {
+        display: inline;
+    }
+
+    .theme-query .r-job__when .r-sep,
+    .theme-query .r-edu__when .r-sep {
+        display: inline;
+    }
+
+    .theme-query .r-projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

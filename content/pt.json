@@ -1,0 +1,186 @@
+{
+  "lang": "pt-BR",
+  "meta": {
+    "title": "João Victor da Silva – Analista de Dados & Analytics Engineer",
+    "description": "Currículo de João Victor da Silva, Analista de Dados e Analytics Engineer: Power BI, SQL, Snowflake, Databricks, Python e automação de dados."
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "switch_language": "English",
+    "switch_language_short": "EN",
+    "print": "Imprimir ou salvar em PDF",
+    "download_pdf": "Baixar PDF",
+    "other_designs": "Outros designs",
+    "present": "Atual",
+    "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+    "summary": "Resumo",
+    "experience": "Experiência",
+    "education": "Formação",
+    "skills": "Competências",
+    "languages": "Idiomas",
+    "projects": "Projetos",
+    "contact": "Contato",
+    "technologies": "Tecnologias",
+    "career_chart": "Carreira em um olhar",
+    "career_chart_hint": "Selecione uma barra para ir até o cargo.",
+    "filter_hint": "Selecione uma competência para ver onde ela foi usada.",
+    "filter_status": "Cargos que usaram {skill}: {count}",
+    "filter_clear": "Mostrar todos os cargos",
+    "online_note": "Imagens e a versão interativa: {url}",
+    "query_comment": "carreira, mais recente primeiro",
+    "query_columns": ["cargo", "empresa", "período"],
+    "scheme_dark": "Modo escuro",
+    "scheme_light": "Modo claro",
+    "rows": "linhas",
+    "footer": "Gerado a partir de um único arquivo JSON; imprima esta página para a versão clássica."
+  },
+  "person": {
+    "name": "João Victor da Silva",
+    "title": "Analista de Dados & Analytics Engineer · Business Intelligence",
+    "tagline": "Power BI (DAX) · SQL Avançado · Snowflake · Databricks · Python · ETL & Automação",
+    "location": "Curitiba, PR · Aberto a trabalho remoto",
+    "contacts": [
+      {"kind": "email", "label": "joao.victor.data@gmail.com", "href": "mailto:joao.victor.data@gmail.com"},
+      {"kind": "phone", "label": "+55 41 98771-7906", "href": "tel:+5541987717906"},
+      {"kind": "linkedin", "label": "linkedin.com/in/joao-victor-silva", "href": "https://www.linkedin.com/in/joao-victor-silva/"},
+      {"kind": "github", "label": "github.com/Jualns", "href": "https://github.com/Jualns"}
+    ]
+  },
+  "summary": "Analista de Dados e Analytics Engineer com 5 anos de experiência transformando dados brutos em modelos de dados, dashboards e pipelines automatizados e confiáveis para as áreas de finanças, operações, P&D e RH. Atualmente apoio o reporting executivo da ExxonMobil com Snowflake, Databricks, Power BI e Tableau. Antes disso, construí o modelo de orçamento anual e os dashboards das reuniões de diretoria da GPC Química e atuei como contractor remoto para empresas dos EUA. Formado em Matemática Aplicada, foco em resultados mensuráveis com automação, como a redução de 98% no tempo de processamento de análises laboratoriais e a economia de dois dias de trabalho manual por semana.",
+  "experience": [
+    {
+      "role": "Especialista em Business Intelligence & Analytics",
+      "company": "ExxonMobil",
+      "company_note": "via Pantheon Inc.",
+      "contract": "Contrato",
+      "location": "Remoto",
+      "start": "2026-07",
+      "end": null,
+      "kind": "data",
+      "points": [
+        "Desenvolvo dashboards executivos e processos analíticos que apoiam decisões estratégicas em uma organização global.",
+        "Projeto e mantenho modelos de dados no Snowflake e no Databricks, com foco em qualidade de dados, automação e confiabilidade dos relatórios.",
+        "Construo e otimizo relatórios em Power BI e Tableau que transformam dados complexos em insights claros e acionáveis para as áreas de negócio.",
+        "Conduzo testes de aceitação do usuário (UAT) para validar a precisão dos dados e o funcionamento dos relatórios antes de cada entrega.",
+        "Aplico modelos de IA para acelerar fluxos analíticos e a geração de insights."
+      ],
+      "tech": ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "modelagem de dados", "qualidade de dados", "UAT", "IA"]
+    },
+    {
+      "role": "Analista de Dados",
+      "company": "MD Integrations",
+      "contract": "Contrato",
+      "location": "Remoto (EUA)",
+      "start": "2026-03",
+      "end": "2026-06",
+      "kind": "data",
+      "points": [
+        "Construí e otimizei modelos de dados escaláveis, pipelines em SQL e dashboards, garantindo análises confiáveis e de alto desempenho.",
+        "Monitorei a qualidade e o desempenho dos dados em toda a camada de BI, identificando e resolvendo problemas de forma proativa.",
+        "Atuei com líderes de diversas áreas na definição dos principais KPIs do negócio e na entrega de insights para decisões estratégicas."
+      ],
+      "tech": ["Snowflake", "PostgreSQL", "SQL avançado", "modelagem de dados", "ETL", "qualidade de dados", "definição de KPIs"]
+    },
+    {
+      "role": "Analista de Business Intelligence",
+      "company": "GPC Química",
+      "location": "Araucária, PR",
+      "start": "2024-08",
+      "end": "2026-03",
+      "kind": "data",
+      "highlight": "≈2 dias de trabalho manual economizados por semana",
+      "points": [
+        "Construí o modelo de orçamento anual da empresa, integrando pipelines de dados em SQL e dashboards em Power BI para dar visibilidade em tempo real do desempenho do negócio.",
+        "Entreguei análises financeiras e operacionais para a diretoria: modelagem da DRE, projeções de fluxo de caixa e estudos de viabilidade de projetos que orientaram as prioridades de investimento.",
+        "Automatizei e padronizei as previsões de receita e vendas de curto prazo, aumentando a precisão e reduzindo o tempo de preparação das reuniões de resultado.",
+        "Implementei workflows de ETL automatizados que eliminaram tarefas manuais repetitivas, economizando cerca de dois dias de trabalho por semana e aumentando a confiabilidade dos dados.",
+        "Criei dashboards financeiros e visualizações de data storytelling que se tornaram ferramentas-chave nas reuniões de diretoria."
+      ],
+      "tech": ["Power BI (DAX)", "SQL Server", "Snowflake", "Databricks", "PySpark", "Scala", "SAS", "Tableau", "ETL", "forecasting", "análise financeira"]
+    },
+    {
+      "role": "Cientista de Dados",
+      "company": "GPC Química",
+      "location": "Araucária, PR",
+      "start": "2023-10",
+      "end": "2024-08",
+      "kind": "data",
+      "highlight": "−98% no tempo de processamento NIR",
+      "points": [
+        "Redesenhei o fluxo de análise NIR (espectroscopia no infravermelho próximo) com métodos estatísticos, reduzindo o tempo de processamento em 98% e agilizando a validação de amostras.",
+        "Desenvolvi modelos de IA que automatizaram etapas rotineiras do laboratório, reduzindo o esforço manual em 10% e aumentando a consistência dos dados entre experimentos.",
+        "Apliquei Planejamento de Experimentos (DoE) para acelerar a validação de novas resinas e tornar o P&D mais eficiente."
+      ],
+      "tech": ["Python", "PySpark", "Databricks", "ETL", "machine learning", "Planejamento de Experimentos (DoE)", "otimização de processos"]
+    },
+    {
+      "role": "Engenheiro de Software",
+      "company": "Brick Abode",
+      "contract": "Contrato",
+      "location": "Remoto (EUA)",
+      "start": "2022-04",
+      "end": "2023-03",
+      "kind": "software",
+      "highlight": "−50% no tempo de processamento de transações",
+      "points": [
+        "Desenvolvi funcionalidades, automações e melhorias de confiabilidade para a plataforma da criptomoeda Epic Cash, escrita em Rust.",
+        "Corrigi falhas críticas, incluindo a perda de moedas das carteiras durante atualizações de software, e criei testes automatizados para evitar regressões.",
+        "Reduzi em 50% o tempo de processamento de transações ao eliminar gargalos em operações multithread das carteiras."
+      ],
+      "tech": ["Rust", "concorrência", "automação de testes (Cucumber)", "blockchain", "Git/GitHub", "análise de logs"]
+    },
+    {
+      "role": "Analista de Dados – People Analytics",
+      "company": "Tereos",
+      "location": "Brasil",
+      "start": "2021-08",
+      "end": "2022-04",
+      "kind": "data",
+      "points": [
+        "Desenvolvi KPIs de turnover e automatizei fluxos de dados, com alertas por e-mail, dando aos líderes de RH visibilidade em tempo real sobre tendências da força de trabalho e risco de desligamento.",
+        "Criei aplicações em Power Apps para monitorar indicadores de desempenho e risco de desligamento, permitindo respostas mais rápidas.",
+        "Liderei a migração dos relatórios do Tableau para o Power BI, melhorando a governança e a usabilidade dos relatórios para os gestores de RH."
+      ],
+      "tech": ["Power BI", "Power Apps", "Tableau", "Databricks", "Scala", "SQLite", "ETL", "análise preditiva"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bacharelado em Matemática Aplicada",
+      "school": "Universidade Federal do Paraná (UFPR)",
+      "school_short": "UFPR",
+      "location": "Curitiba, PR",
+      "start": "2018-02",
+      "end": "2024-11",
+      "date_format": "year",
+      "kind": "education"
+    }
+  ],
+  "skills": [
+    {"group": "BI e Visualização", "items": ["Power BI (DAX, Power Query)", "Tableau", "Power Apps", "Streamlit", "Excel avançado", "Data storytelling", "Definição de KPIs"]},
+    {"group": "Engenharia de Dados", "items": ["SQL (SQL Server, PostgreSQL)", "Snowflake", "Databricks", "PySpark", "Pipelines ETL / ELT", "Modelagem de dados (star schema)", "Qualidade de dados", "Git"]},
+    {"group": "Programação", "items": ["Python (pandas, scikit-learn)", "R", "Scala", "Rust"]},
+    {"group": "Estatística e Machine Learning", "items": ["Análise estatística", "Análise exploratória de dados", "Forecasting", "Testes A/B", "Planejamento de Experimentos (DoE)", "Machine learning (TensorFlow, XGBoost)", "Integração de IA"]}
+  ],
+  "languages": [
+    {"name": "Português", "level": "Nativo"},
+    {"name": "Inglês", "level": "Fluente"}
+  ],
+  "projects": [
+    {
+      "name": "Power BI: Análise Pessoal de Peso",
+      "image": "images/project/demo-personal-health.gif",
+      "image_alt": "Demonstração animada do relatório de análise de peso em Power BI",
+      "description": "Relatório pessoal em Power BI que acompanha a evolução do peso ao longo do tempo, com variação entre períodos, comparação antes/depois do treino em boxplots e filtros por horário de treino, período do dia e dia da semana.",
+      "tech": ["Power BI", "DAX (inteligência de tempo)", "Power Query"]
+    },
+    {
+      "name": "IA para Classificação de Imagens de Câncer de Mama",
+      "url": "https://github.com/Jualns/Neoplasia-Image-Classification",
+      "url_label": "github.com/Jualns/Neoplasia-Image-Classification",
+      "highlight": "≈50% mais eficiência na triagem",
+      "description": "Desenvolvi, em parceria com médicos e pesquisadores, uma rede neural que identifica regiões com alta densidade de células cancerígenas em imagens histológicas de tecido mamário. Ao priorizar as imagens para revisão especializada, o modelo reduziu o tempo de triagem manual e tornou o fluxo de diagnóstico quase 50% mais eficiente.",
+      "tech": ["Python", "TensorFlow", "OpenCV", "scikit-learn", "Google Colab"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "default_theme": "timeline",
+  "themes": ["timeline", "editorial", "query"],
+  "online_url": "https://jualns.github.io/Resume/",
+  "show_design_switcher": false,
+  "languages": {
+    "en": {"content": "en.json", "dir": "", "pdf": "João Victor da Silva - Data Analyst.pdf"},
+    "pt": {"content": "pt.json", "dir": "pt", "pdf": "pt/João Victor da Silva - Analista de Dados.pdf"}
+  },
+  "skill_aliases": {
+    "power bi": ["power bi", "power bi (dax)"],
+    "sql": ["sql", "sql server", "postgresql", "advanced sql", "sql avançado", "sqlite"],
+    "etl / elt pipelines": ["etl"],
+    "pipelines etl / elt": ["etl"],
+    "data modeling": ["data modeling"],
+    "modelagem de dados": ["modelagem de dados"],
+    "data quality": ["data quality"],
+    "qualidade de dados": ["qualidade de dados"],
+    "git": ["git/github"],
+    "python": ["python"],
+    "forecasting": ["forecasting"],
+    "design of experiments": ["design of experiments"],
+    "planejamento de experimentos": ["planejamento de experimentos"],
+    "machine learning": ["machine learning"],
+    "ai integration": ["ai"],
+    "integração de ia": ["ia"],
+    "kpi design": ["kpi definition"],
+    "definição de kpis": ["definição de kpis"]
+  }
+}
