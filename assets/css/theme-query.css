@@ -679,11 +679,6 @@
         flex: 1;
     }
 
-    .theme-query .r-tool--designs,
-    .theme-query .r-tool--pdf {
-        display: none;
-    }
-
     .theme-query .r-tool__long {
         display: none;
     }
@@ -731,5 +726,46 @@
 
     .theme-query .r-projects {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen {
+    .q-bar {
+        flex-wrap: wrap;
+    }
+
+    .theme-query .r-toolbar {
+        align-items: center;
+    }
+
+    .theme-query .r-option {
+        color: var(--muted);
+        font-size: 0.82rem;
+    }
+
+    .theme-query .r-select {
+        background: var(--surface);
+        border-color: var(--line);
+        color: var(--ink);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .q-bar {
+        position: static;
+    }
+}
+
+@media screen and (min-width: 961px) {
+    .q-nav {
+        flex: 1 0 100%;
+    }
+
+    .theme-query .r-toolbar {
+        flex: 1;
+    }
+
+    .theme-query {
+        scroll-padding-top: 7rem;
     }
 }

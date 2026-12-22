@@ -2,7 +2,10 @@
   "default_theme": "timeline",
   "themes": ["timeline", "editorial", "query"],
   "online_url": "https://jualns.github.io/Resume/",
-  "show_design_switcher": false,
+  "show_selectors": true,
+  "default_pages": "full",
+  "page_options": ["1", "2", "full"],
+  "full_font_size_pt": 11,
   "languages": {
     "en": {"content": "en.json", "dir": "", "pdf": "João Victor da Silva - Data Analyst.pdf"},
     "pt": {"content": "pt.json", "dir": "pt", "pdf": "pt/João Victor da Silva - Analista de Dados.pdf"}
@@ -25,6 +28,8 @@
     "ai integration": ["ai"],
     "integração de ia": ["ia"],
     "kpi design": ["kpi definition"],
-    "definição de kpis": ["definição de kpis"]
+    "definição de kpis": ["definição de kpis"],
+    "process optimization": ["process optimization"],
+    "otimização de processos": ["otimização de processos"]
   }
 }

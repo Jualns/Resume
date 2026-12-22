@@ -4,6 +4,13 @@ Base analisada: branch `new-version` (commit `a59435d`, "Update pt version", 07/
 
 Fontes usadas: `index.html`, `pt/index.html`, os dois PDFs, `notes/notes.md` e versões antigas do próprio repositório (histórico do git). O LinkedIn bloqueia leitura automatizada (HTTP 999), então **nenhuma informação foi tirada de lá**. Também não inventei nenhum fato novo: tudo o que entrou e não estava na versão atual veio das suas versões antigas e está marcado na seção 3 para você confirmar.
 
+> **Atualização de 22/12/2026.** Parte das decisões abaixo mudou:
+> - Os bullets voltaram ao modelo **STAR**, com o tema em negrito, e recuperaram contexto e resultado que eu tinha cortado. O formato "Rótulo: texto" da MD Integrations agora vale para todas as experiências.
+> - O currículo **não fica mais preso a 2 páginas**: há 1 página, 2 páginas e completo (padrão).
+> - Parte das soft skills voltou, como "Colaboração e Liderança", porque um ATS pode procurar esses termos.
+> - "Power Query" e "DAX" saíram das tecnologias do projeto de peso: eu os tinha deduzido, não estavam nas suas fontes.
+> - Na impressão, empresa, contrato, data e local ficam numa linha só, para o ATS ler na ordem certa.
+
 ---
 
 ## 1. Diagnóstico da versão atual

@@ -475,3 +475,21 @@
         font-size: 1.12rem;
     }
 }
+
+@media screen {
+    .theme-editorial .r-toolbar {
+        align-items: center;
+    }
+
+    .theme-editorial .r-option {
+        color: var(--muted);
+        font-size: inherit;
+    }
+
+    .theme-editorial .r-select {
+        border: 0;
+        border-bottom: 1px solid var(--muted);
+        border-radius: 0;
+        color: var(--ink);
+    }
+}

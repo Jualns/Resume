@@ -1,7 +1,27 @@
 /* =====================================================================
    Printed résumé: the same for every design.
-   Classic and plain: serif type, black on white, one column, two pages.
+   Classic and plain: serif type, black on white, one column.
+   The reader picks the length: <html data-pages="1|2|full">. The type size
+   for each length (--print-size) is measured by tools/make-pdfs.js, and the
+   font ships with the site so page counts do not depend on the computer.
    ===================================================================== */
+@font-face {
+    font-family: "Resume Print";
+    src: url("../fonts/caladea-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Resume Print";
+    font-weight: 700;
+    src: url("../fonts/caladea-bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Resume Print";
+    font-style: italic;
+    src: url("../fonts/caladea-italic.woff2") format("woff2");
+}
+
 @page {
     size: auto;
     margin: 12mm 14mm;
@@ -15,8 +35,8 @@
     }
 
     body {
-        font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Caladea, Georgia, "Times New Roman", serif;
-        font-size: 10pt;
+        font-family: "Resume Print", Cambria, Georgia, "Times New Roman", serif;
+        font-size: var(--print-size, 11pt);
         line-height: 1.3;
     }
 
@@ -70,27 +90,26 @@
     .r-header {
         display: block !important;
         text-align: center;
-        margin: 0 0 6pt 0 !important;
+        margin: 0 0 0.6em 0 !important;
         padding: 0 !important;
         border: 0 !important;
     }
 
     .r-name {
-        font-size: 20pt;
+        font-size: 2em;
         font-weight: 700;
-        letter-spacing: 0.4pt;
         line-height: 1.1;
-        margin: 0 0 2pt 0;
+        margin: 0 0 0.2em 0;
     }
 
     .r-title {
-        font-size: 11.5pt;
+        font-size: 1.15em;
         font-style: normal;
-        margin: 0 0 1pt 0;
+        margin: 0 0 0.1em 0;
     }
 
     .r-tagline {
-        font-size: 9.5pt;
+        font-size: 0.95em;
         margin: 0;
     }
 
@@ -98,8 +117,8 @@
         display: block !important;
         list-style: none;
         padding: 0;
-        margin: 4pt 0 0 0 !important;
-        font-size: 9pt;
+        margin: 0.4em 0 0 0 !important;
+        font-size: 0.9em;
     }
 
     .r-contact__item {
@@ -118,61 +137,66 @@
 
     /* Sections */
     .r-section__title {
-        font-size: 11pt;
+        font-size: 1.1em;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 1pt;
         border-bottom: 0.75pt solid #000 !important;
-        padding: 0 0 1pt 0 !important;
-        margin: 9pt 0 4pt 0 !important;
+        padding: 0 0 0.1em 0 !important;
+        margin: 0.9em 0 0.4em 0 !important;
         break-after: avoid;
         page-break-after: avoid;
     }
 
     .r-summary {
         margin: 0;
-        font-size: 10pt !important;
+        font-size: 1em !important;
     }
 
-    /* Jobs and education */
+    /* Jobs and education: role, then "company · contract | dates · place".
+       One text flow, so an ATS reads the fields in the right order. */
     .r-job,
     .r-edu,
     .r-project {
-        margin: 0 0 6pt 0 !important;
+        margin: 0 0 0.8em 0 !important;
     }
 
     .r-job__head,
     .r-edu {
-        display: grid !important;
-        grid-template-columns: 1fr auto;
-        column-gap: 8pt;
+        display: block !important;
         break-inside: avoid;
+    }
+
+    .r-job__head {
         break-after: avoid;
     }
 
     .r-job__role,
     .r-edu__degree {
-        grid-column: 1 / -1;
-        font-size: 10.5pt;
+        font-size: 1.05em;
         font-weight: 700;
         margin: 0;
     }
 
     .r-job__org,
-    .r-edu__school {
-        grid-column: 1;
-        font-style: italic;
+    .r-edu__school,
+    .r-job__when,
+    .r-edu__when {
+        display: inline !important;
         margin: 0;
     }
 
-    .r-job__when,
-    .r-edu__when {
-        grid-column: 2;
-        grid-row: 2;
-        text-align: right;
-        font-size: 9.5pt;
-        margin: 0;
-        white-space: nowrap;
+    .r-job__org,
+    .r-edu__school {
+        font-style: italic;
+    }
+
+    .r-job__when::before,
+    .r-edu__when::before {
+        content: " | ";
+    }
+
+    strong {
+        font-weight: 700;
     }
 
     .r-job__note {
@@ -181,12 +205,12 @@
 
     .r-job__points {
         list-style: disc;
-        margin: 2pt 0 2pt 0 !important;
-        padding: 0 0 0 14pt !important;
+        margin: 0.2em 0 0.2em 0 !important;
+        padding: 0 0 0 1.4em !important;
     }
 
     .r-job__points li {
-        margin: 0 0 1pt 0;
+        margin: 0 0 0.1em 0;
         padding: 0;
         border: 0 !important;
     }
@@ -196,8 +220,12 @@
     }
 
     .r-tech {
-        font-size: 9pt;
-        margin: 1pt 0 0 0;
+        font-size: 0.9em;
+        margin: 0.1em 0 0 0;
+    }
+
+    .r-tech {
+        break-before: avoid;
     }
 
     .r-tech__label {
@@ -210,12 +238,12 @@
     }
 
     .r-skills__group {
-        margin: 0 0 2pt 0 !important;
+        margin: 0 0 0.2em 0 !important;
     }
 
     .r-skills__name {
         display: inline;
-        font-size: 10pt;
+        font-size: 1em;
         font-weight: 700;
         margin: 0;
     }
@@ -255,25 +283,41 @@
 
     /* Projects */
     .r-project__name {
-        font-size: 10.5pt;
+        font-size: 1.05em;
         font-weight: 700;
         margin: 0;
         break-after: avoid;
     }
 
     .r-project__link {
-        font-size: 9pt;
-        margin: 0 0 1pt 0;
+        font-size: 0.9em;
+        margin: 0 0 0.1em 0;
     }
 
     .r-project__desc,
     .r-print-note {
-        margin: 0 0 2pt 0;
+        margin: 0 0 0.2em 0;
     }
 
     .r-print-note {
-        font-size: 9pt;
+        font-size: 0.9em;
         font-style: italic;
-        margin-bottom: 4pt;
+        margin-bottom: 0.4em;
+    }
+
+    /* One page: main results only; skills already list the technologies */
+    html[data-pages="1"] [data-skip-1],
+    html[data-pages="1"] .r-tech,
+    html[data-pages="1"] .r-print-note {
+        display: none !important;
+    }
+
+    html[data-pages="1"] .r-section__title {
+        margin: 0.55em 0 0.2em 0 !important;
+    }
+
+    html[data-pages="1"] .r-job,
+    html[data-pages="1"] .r-project {
+        margin-bottom: 0.4em !important;
     }
 }

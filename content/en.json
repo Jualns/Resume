@@ -8,9 +8,8 @@
     "skip": "Skip to content",
     "switch_language": "Português",
     "switch_language_short": "PT",
-    "print": "Print or save as PDF",
+    "print": "Print / save PDF",
     "download_pdf": "Download PDF",
-    "other_designs": "Other designs",
     "present": "Present",
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "summary": "Summary",
@@ -32,7 +31,11 @@
     "scheme_dark": "Dark mode",
     "scheme_light": "Light mode",
     "rows": "rows",
-    "footer": "Built from a single JSON file; print this page for the classic version."
+    "design": "Design",
+    "pages": "Pages when printing",
+    "pages_one": "1 page",
+    "pages_many": "{n} pages",
+    "pages_full": "Complete"
   },
   "person": {
     "name": "João Victor da Silva",
@@ -42,7 +45,11 @@
     "contacts": [
       {"kind": "email", "label": "joao.victor.data@gmail.com", "href": "mailto:joao.victor.data@gmail.com"},
       {"kind": "phone", "label": "+55 41 98771-7906", "href": "tel:+5541987717906"},
-      {"kind": "linkedin", "label": "linkedin.com/in/joao-victor-silva", "href": "https://www.linkedin.com/in/joao-victor-silva/"},
+      {
+        "kind": "linkedin",
+        "label": "linkedin.com/in/joao-victor-silva",
+        "href": "https://www.linkedin.com/in/joao-victor-silva/"
+      },
       {"kind": "github", "label": "github.com/Jualns", "href": "https://github.com/Jualns"}
     ]
   },
@@ -57,12 +64,13 @@
       "start": "2026-07",
       "end": null,
       "kind": "data",
+      "one_page_points": 3,
       "points": [
-        "Build executive dashboards and analytical processes that support strategic decisions across a global organization.",
-        "Design and maintain data models in Snowflake and Databricks, with a focus on data quality, automation and reliable reporting.",
-        "Develop and optimize Power BI and Tableau reports that turn complex data into clear, actionable insights for business stakeholders.",
-        "Run user acceptance testing (UAT) to validate data accuracy and report behavior before each delivery.",
-        "Apply AI models to speed up analytical workflows and insight generation."
+        "**Executive Reporting:** Develop executive dashboards and analytical processes that support strategic decision-making in a global corporate environment.",
+        "**Data Modeling:** Design and maintain data models in Snowflake and Databricks, with a focus on data quality, automation and reliable reporting.",
+        "**Data Visualization:** Build and optimize Power BI and Tableau visualizations that turn complex data into clear, actionable insights for business stakeholders.",
+        "**Report Validation:** Conduct user acceptance testing (UAT) to validate data accuracy and report functionality before delivery.",
+        "**Applied AI:** Apply AI models to enhance analytical workflows and accelerate insight generation."
       ],
       "tech": ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "data modeling", "data quality", "UAT", "AI"]
     },
@@ -74,10 +82,11 @@
       "start": "2026-03",
       "end": "2026-06",
       "kind": "data",
+      "one_page_points": 1,
       "points": [
-        "Built and optimized scalable data models, SQL pipelines and dashboards, enabling reliable, high-performance analytics.",
-        "Monitored data quality and performance across the BI layer, proactively troubleshooting and resolving data issues.",
-        "Partnered with cross-functional leaders to define core business KPIs and deliver insights for strategic decisions."
+        "**Data Modeling & Pipelines:** Built and optimized scalable data models, dashboards and SQL pipelines, enabling reliable, high-performance analytics.",
+        "**Leadership Partnership:** Partnered with cross-functional leaders to define key business KPIs and deliver data-driven insights for strategic decision-making.",
+        "**Data Quality & Monitoring:** Ensured data integrity and performance across the BI layer by proactively troubleshooting and resolving data issues."
       ],
       "tech": ["Snowflake", "PostgreSQL", "advanced SQL", "data modeling", "ETL", "data quality", "KPI definition"]
     },
@@ -89,14 +98,27 @@
       "end": "2026-03",
       "kind": "data",
       "highlight": "≈2 days of manual work saved per week",
+      "one_page_points": 2,
       "points": [
-        "Built the company’s annual budget model, combining SQL data pipelines and Power BI dashboards to give real-time visibility into business performance.",
-        "Delivered financial and operational analyses for the executive team: income statement modeling, cash flow forecasts and project feasibility studies that guided investment priorities.",
-        "Automated and standardized short-term revenue and sales forecasting, improving accuracy and cutting preparation time for business reviews.",
-        "Implemented automated ETL workflows that eliminated repetitive manual work, saving about two days per week and increasing data reliability.",
-        "Created financial dashboards and data-storytelling visuals that became key tools in board meetings."
+        "**Annual Budget:** Built the company’s annual budget model, integrating Power BI dashboards and SQL-based data pipelines that provided real-time visibility into business performance.",
+        "**ETL Automation:** Replaced repetitive manual tasks with automated ETL workflows, saving approximately two days of work per week and increasing data reliability.",
+        "**Forecasting:** Led the automation of forecasting processes, standardizing short-term revenue and sales models, which improved prediction accuracy and reduced preparation time for business reviews.",
+        "**Financial Analysis:** Delivered financial and operational analyses to support executive decisions, including income statement modeling, cash flow forecasting and project feasibility evaluations that guided investment priorities.",
+        "**Board Reporting:** Created financial dashboards and data-storytelling visuals that became key tools in board meetings, enabling data-driven decision-making across departments."
       ],
-      "tech": ["Power BI (DAX)", "SQL Server", "Snowflake", "Databricks", "PySpark", "Scala", "SAS", "Tableau", "ETL", "forecasting", "financial analysis"]
+      "tech": [
+        "Power BI (DAX)",
+        "SQL Server",
+        "Snowflake",
+        "Databricks",
+        "PySpark",
+        "Scala",
+        "SAS",
+        "Tableau",
+        "ETL",
+        "forecasting",
+        "financial analysis"
+      ]
     },
     {
       "role": "Data Scientist",
@@ -106,12 +128,21 @@
       "end": "2024-08",
       "kind": "data",
       "highlight": "−98% NIR processing time",
+      "one_page_points": 1,
       "points": [
-        "Redesigned the NIR (near-infrared spectroscopy) analysis workflow with statistical methods, cutting processing time by 98% and speeding up sample validation.",
-        "Developed AI models that automated routine lab steps, reducing manual effort by 10% and improving data consistency across experiments.",
-        "Applied Design of Experiments (DoE) to accelerate the validation of new resins and make R&D more efficient."
+        "**Laboratory Analysis:** Redesigned the NIR (near-infrared spectroscopy) analysis workflow using statistical methods, reducing processing time by 98% and enabling faster turnaround for sample validation.",
+        "**Laboratory Automation:** Developed AI models that automated routine laboratory steps, reducing manual effort by 10% and improving data consistency across experiments.",
+        "**Experimental Design:** Applied Design of Experiments (DoE) methodologies to accelerate new resin validation and enhance R&D efficiency."
       ],
-      "tech": ["Python", "PySpark", "Databricks", "ETL", "machine learning", "Design of Experiments", "process optimization"]
+      "tech": [
+        "Python",
+        "PySpark",
+        "Databricks",
+        "ETL",
+        "machine learning",
+        "Design of Experiments",
+        "process optimization"
+      ]
     },
     {
       "role": "Software Engineer",
@@ -122,10 +153,11 @@
       "end": "2023-03",
       "kind": "software",
       "highlight": "−50% transaction processing time",
+      "one_page_points": 1,
       "points": [
-        "Developed features, automation and reliability improvements for the Epic Cash cryptocurrency platform, written in Rust.",
-        "Fixed critical failures, including coins lost from wallets during software upgrades, and added automated tests to prevent regressions.",
-        "Cut transaction processing time by 50% by removing bottlenecks in multithreaded wallet operations."
+        "**Performance:** Identified and removed bottlenecks in multithreaded wallet operations, reducing transaction processing time by 50% and improving the user experience in high-concurrency environments.",
+        "**Critical Failures:** Worked with the team to resolve critical system failures, such as coins lost from wallets during software upgrades, and implemented automated testing workflows to prevent recurrence.",
+        "**Platform Development:** Contributed to the development of the Epic Cash cryptocurrency platform in Rust, focusing on automation, feature creation and software reliability."
       ],
       "tech": ["Rust", "concurrency", "test automation (Cucumber)", "blockchain", "Git/GitHub", "log analysis"]
     },
@@ -136,10 +168,11 @@
       "start": "2021-08",
       "end": "2022-04",
       "kind": "data",
+      "one_page_points": 1,
       "points": [
-        "Developed turnover KPIs and automated data workflows, with email alerts, giving HR leaders real-time visibility into workforce trends and attrition risk.",
-        "Built Power Apps applications to monitor performance indicators and attrition risk, enabling faster responses.",
-        "Led the migration of Tableau reports to Power BI, improving report governance and usability for HR managers."
+        "**People Analytics:** To help HR manage a high volume of departures and new hires, developed turnover KPIs and automated data workflows with email alerts, giving HR leaders real-time insights into workforce trends and attrition risks.",
+        "**BI Migration:** Led the migration of Tableau reports to Power BI, improving report governance and usability for HR managers.",
+        "**Proactive Monitoring:** Created Power Apps to monitor performance indicators and raise risk alerts, enabling faster responses to operational challenges."
       ],
       "tech": ["Power BI", "Power Apps", "Tableau", "Databricks", "Scala", "SQLite", "ETL", "predictive analytics"]
     }
@@ -157,25 +190,65 @@
     }
   ],
   "skills": [
-    {"group": "BI & Visualization", "items": ["Power BI (DAX, Power Query)", "Tableau", "Power Apps", "Streamlit", "Advanced Excel", "Data storytelling", "KPI design"]},
-    {"group": "Data Engineering", "items": ["SQL (SQL Server, PostgreSQL)", "Snowflake", "Databricks", "PySpark", "ETL / ELT pipelines", "Data modeling (star schema)", "Data quality", "Git"]},
+    {
+      "group": "BI & Visualization",
+      "items": [
+        "Power BI (DAX, Power Query)",
+        "Tableau",
+        "Power Apps",
+        "Streamlit",
+        "Advanced Excel",
+        "Data visualization",
+        "Data storytelling",
+        "KPI design",
+        "SAS"
+      ]
+    },
+    {
+      "group": "Data Engineering",
+      "items": [
+        "SQL (SQL Server, PostgreSQL)",
+        "Snowflake",
+        "Databricks",
+        "PySpark",
+        "ETL / ELT pipelines",
+        "Data modeling (star schema)",
+        "Data quality",
+        "Git"
+      ]
+    },
     {"group": "Programming", "items": ["Python (pandas, scikit-learn)", "R", "Scala", "Rust"]},
-    {"group": "Statistics & Machine Learning", "items": ["Statistical analysis", "Exploratory data analysis", "Forecasting", "A/B testing", "Design of Experiments", "Machine learning (TensorFlow, XGBoost)", "AI integration"]}
+    {
+      "group": "Statistics & Machine Learning",
+      "items": [
+        "Statistical analysis",
+        "Exploratory data analysis",
+        "Forecasting",
+        "A/B testing",
+        "Process optimization",
+        "Design of Experiments",
+        "Machine learning (TensorFlow, XGBoost)",
+        "AI integration"
+      ]
+    },
+    {
+      "group": "Collaboration & Leadership",
+      "items": ["Stakeholder management", "Cross-functional collaboration", "Leadership", "Project ownership"]
+    }
   ],
-  "languages": [
-    {"name": "Portuguese", "level": "Native"},
-    {"name": "English", "level": "Fluent"}
-  ],
+  "languages": [{"name": "Portuguese", "level": "Native"}, {"name": "English", "level": "Fluent"}],
   "projects": [
     {
       "name": "Power BI: Personal Weight Analysis",
+      "one_page": false,
       "image": "images/project/demo-personal-health.gif",
       "image_alt": "Animated demo of the Power BI weight analysis report",
-      "description": "Personal Power BI report that tracks body-weight trends over time, with period-over-period variation, before/after-workout comparisons in box plots and filters by training time, time of day and weekday.",
-      "tech": ["Power BI", "DAX (time intelligence)", "Power Query"]
+      "description": "Personal Power BI report, fed by automated data pipelines, that tracks body-weight trends over time, with period-over-period variation, before/after-workout comparisons in box plots and filters by training time, time of day and weekday.",
+      "tech": ["Power BI"]
     },
     {
       "name": "AI for Breast Cancer Image Classification",
+      "one_page": false,
       "url": "https://github.com/Jualns/Neoplasia-Image-Classification",
       "url_label": "github.com/Jualns/Neoplasia-Image-Classification",
       "highlight": "≈50% more efficient screening",

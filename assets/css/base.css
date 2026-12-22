@@ -83,3 +83,32 @@ button {
         scroll-behavior: auto !important;
     }
 }
+
+/* Design and page-count selectors */
+.r-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.r-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+}
+
+.r-select {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 0.25rem 0.35rem;
+    cursor: pointer;
+}
+
+.r-select option {
+    color: #14202b;
+    background: #fff;
+}

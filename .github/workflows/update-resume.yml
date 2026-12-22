@@ -1,0 +1,58 @@
+# Free for public repositories. After any change to the résumé content or
+# styles, rebuilds the pages and PDFs, commits them and republishes the site.
+# On pull requests it only checks that everything still builds.
+name: Update résumé
+
+on:
+  push:
+    branches: [new-version, main]
+    paths: &paths
+      - "content/**"
+      - "assets/**"
+      - "images/**"
+      - "build.py"
+      - "tools/make-pdfs.js"
+      - ".github/workflows/update-resume.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: update-resume-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build pages and PDFs
+        run: node tools/make-pdfs.js
+      - name: Commit the updated files
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git add -A -- index.html pt designs pdf content/print-sizes.json '*.pdf'
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update résumé pages and PDFs"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Republish the site
+        # Commits made by a workflow do not start a Pages build by themselves.
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'new-version'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

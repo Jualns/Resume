@@ -23,6 +23,33 @@
             btn.addEventListener("click", function () { window.print(); });
         });
 
+        // Load the print font up front, so Ctrl+P never prints a fallback font.
+        if (document.fonts && document.fonts.load) {
+            ["", "bold ", "italic "].forEach(function (s) { document.fonts.load(s + '12px "Resume Print"'); });
+        }
+
+        // Design selector: opens the same page in another design
+        document.querySelectorAll(".r-options").forEach(function (el) { el.hidden = false; });
+        document.querySelectorAll('[data-action="design"]').forEach(function (sel) {
+            sel.addEventListener("change", function () { window.location.href = sel.value; });
+        });
+
+        // Page-count selector: used by Ctrl+P, the print button and the PDF download
+        document.querySelectorAll('[data-action="pages"]').forEach(function (sel) {
+            var apply = function () {
+                root.setAttribute("data-pages", sel.value);
+                document.querySelectorAll(".r-tool--pdf").forEach(function (a) {
+                    a.setAttribute("href", sel.options[sel.selectedIndex].getAttribute("data-pdf"));
+                });
+            };
+            sel.value = root.getAttribute("data-pages");
+            apply();
+            sel.addEventListener("change", function () {
+                apply();
+                try { localStorage.setItem("resume-pages", sel.value); } catch (e) { /* ignore */ }
+            });
+        });
+
         // Scheme toggle
         document.querySelectorAll('[data-action="scheme"]').forEach(function (btn) {
             var sync = function () { btn.setAttribute("aria-pressed", currentScheme() === "dark" ? "true" : "false"); };

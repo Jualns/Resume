@@ -665,3 +665,31 @@
         color: transparent;
     }
 }
+
+@media screen {
+    .theme-timeline .r-options {
+        flex-direction: column;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .theme-timeline .r-option {
+        justify-content: space-between;
+        color: var(--muted);
+    }
+
+    .theme-timeline .r-select {
+        background: var(--sheet);
+        border-color: var(--line);
+        color: var(--ink);
+    }
+}
+
+/* Short windows: the sidebar scrolls by itself instead of hiding its end */
+@media screen and (min-width: 901px) {
+    .tl-side {
+        max-height: calc(100vh - 2.5rem);
+        overflow-y: auto;
+        padding: 0 0.25rem 1rem 0;
+    }
+}

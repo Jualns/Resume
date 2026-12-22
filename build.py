@@ -23,6 +23,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -60,6 +61,28 @@ THEME_BLURBS = {
 
 def esc(text) -> str:
     return html.escape(str(text), quote=True)
+
+
+def rich(text) -> str:
+    """Escape text and turn **bold** into <strong>."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(text))
+
+
+def pdf_path(conf: dict, option: str) -> str:
+    """Repository path of the PDF for a page option. The file name never changes,
+    so an attachment always has a clean name; shorter versions live in pdf/."""
+    if option == "full":
+        return conf["pdf"]
+    folder = "1-page" if option == "1" else f"{option}-pages"
+    return f"pdf/{folder}/{conf['pdf'].split('/')[-1]}"
+
+
+def pages_label(option: str, ui: dict, sizes: dict) -> str:
+    many = lambda n: ui["pages_one"] if str(n) == "1" else ui["pages_many"].replace("{n}", str(n))  # noqa: E731
+    if option != "full":
+        return many(option)
+    count = sizes.get("full", {}).get("pages")
+    return ui["pages_full"] + (f" ({many(count)})" if count else "")
 
 
 def slug(text: str) -> str:
@@ -159,7 +182,10 @@ def job_block(job: dict, ui: dict) -> str:
     highlight = (
         f'<p class="r-job__highlight" data-screen-only>{esc(job["highlight"])}</p>' if job.get("highlight") else ""
     )
-    points = "".join(f"<li>{esc(p)}</li>" for p in job["points"])
+    keep = job.get("one_page_points", len(job["points"]))
+    points = "".join(
+        f'<li{"" if i < keep else " data-skip-1"}>{rich(p)}</li>' for i, p in enumerate(job["points"])
+    )
     return (
         f'<article class="r-job r-job--{esc(job["kind"])}" id="{job_id(job)}" data-tech="{esc(tech_keys)}">'
         '<header class="r-job__head">'
@@ -257,13 +283,16 @@ def projects_block(d: dict, site: dict, prefix: str, lang_dir: str) -> str:
             link = f'<p class="r-project__link"><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["url_label"])}</a></p>'
         highlight = f'<p class="r-job__highlight" data-screen-only>{esc(p["highlight"])}</p>' if p.get("highlight") else ""
         out.append(
-            '<article class="r-project">'
+            f'<article class="r-project"{"" if p.get("one_page", True) else " data-skip-1"}>'
             f'<h3 class="r-project__name">{esc(p["name"])}</h3>{link}{highlight}'
             f'<p class="r-project__desc">{esc(p["description"])}</p>'
             f'{tech_line(ui["technologies"], p["tech"])}{media}'
             "</article>"
         )
-    return section("projects", ui["projects"], '<div class="r-projects">' + "".join(out) + "</div>")
+    html_out = section("projects", ui["projects"], '<div class="r-projects">' + "".join(out) + "</div>")
+    if not any(p.get("one_page", True) for p in d["projects"]):
+        html_out = html_out.replace("<section ", "<section data-skip-1 ", 1)
+    return html_out
 
 
 def main_sections(d: dict, site: dict, prefix: str, lang_dir: str, interactive_skills: bool) -> str:
@@ -286,17 +315,34 @@ def nav_links(d: dict) -> str:
 
 
 def toolbar(d: dict, ctx: dict) -> str:
-    ui = d["ui"]
-    other = ""
-    if ctx["show_switcher"]:
-        other = f'<a class="r-tool r-tool--designs" href="{ctx["designs_href"]}">{esc(ui["other_designs"])}</a>'
+    ui, site, sizes = d["ui"], ctx["site"], ctx["sizes"]
+    selectors = ""
+    if site.get("show_selectors", True):
+        designs = "".join(
+            f'<option value="{ctx["prefix"]}designs/{t}/{ctx["lang_path"]}"{" selected" if t == ctx["theme"] else ""}>'
+            f'{esc(THEME_NAMES[t][ctx["lang_code"]])}</option>'
+            for t in site["themes"]
+        )
+        pages = "".join(
+            f'<option value="{o}" data-pdf="{ctx["prefix"]}{quote(pdf_path(ctx["conf"], o))}"'
+            f'{" selected" if o == site["default_pages"] else ""}>{esc(pages_label(o, ui, sizes))}</option>'
+            for o in site["page_options"]
+        )
+        # The selectors need JavaScript, so resume.js reveals them.
+        selectors = (
+            '<div class="r-options" hidden>'
+            f'<label class="r-option"><span>{esc(ui["design"])}</span>'
+            f'<select class="r-select" data-action="design" autocomplete="off">{designs}</select></label>'
+            f'<label class="r-option"><span>{esc(ui["pages"])}</span>'
+            f'<select class="r-select" data-action="pages" autocomplete="off">{pages}</select></label></div>'
+        )
     return (
-        '<div class="r-toolbar" data-screen-only role="group">'
+        '<div class="r-toolbar" data-screen-only>'
+        f"{selectors}"
         f'<a class="r-tool r-tool--lang" href="{ctx["other_lang_href"]}" hreflang="{ctx["other_lang"]}" lang="{ctx["other_lang"]}">'
         f'<span class="r-tool__long">{esc(ui["switch_language"])}</span><span class="r-tool__short" aria-hidden="true">{esc(ui["switch_language_short"])}</span></a>'
         f'<a class="r-tool r-tool--pdf" href="{ctx["pdf_href"]}" download>{esc(ui["download_pdf"])}</a>'
         f'<button type="button" class="r-tool r-tool--print" data-action="print">{esc(ui["print"])}</button>'
-        f"{other}"
         "</div>"
     )
 
@@ -375,6 +421,22 @@ SCHEME_BOOT = (
     "if(s==='dark'||s==='light')document.documentElement.setAttribute('data-scheme',s)}catch(e){}</script>\n"
 )
 
+# Applies the saved (or ?pages=1|2|full) print length, so Ctrl+P always follows it.
+PAGES_BOOT = (
+    "<script>(function(){var r=document.documentElement,ok=__OPTIONS__,p=null;"
+    "try{p=new URLSearchParams(location.search).get('pages')||localStorage.getItem('resume-pages')}catch(e){}"
+    "if(ok.indexOf(p)>-1)r.setAttribute('data-pages',p)})()</script>\n"
+)
+
+
+def print_sizes_css(site: dict, sizes: dict) -> str:
+    rules = "".join(
+        f'html[data-pages="{o}"]{{--print-size:{sizes.get(o, {}).get("size", site["full_font_size_pt"])}pt}}'
+        for o in site["page_options"]
+    )
+    return f"<style>{rules}</style>\n"
+
+
 def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
     ui = d["ui"]
     prefix = ctx["prefix"]
@@ -382,7 +444,7 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
     css_links = "".join(f'<link rel="stylesheet" href="{c}">' for c in css)
     head = (
         "<!DOCTYPE html>\n"
-        f'<html lang="{esc(d["lang"])}" class="theme-{theme}">\n'
+        f'<html lang="{esc(d["lang"])}" class="theme-{theme}" data-pages="{site["default_pages"]}">\n'
         f"{GENERATED_MARK}\n"
         "<head>\n"
         '<meta charset="utf-8">\n'
@@ -396,6 +458,8 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[theme]}">\n'
         f"{css_links}\n"
+        + print_sizes_css(site, ctx["sizes"])
+        + PAGES_BOOT.replace("__OPTIONS__", json.dumps(site["page_options"]))
         + (SCHEME_BOOT if theme == "query" else "")
         + f'<script defer src="{prefix}assets/js/resume.js"></script>\n'
         "</head>\n"
@@ -403,7 +467,7 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
     skip = f'<a class="r-skip" href="#content">{esc(ui["skip"])}</a>'
     sections = main_sections(d, site, prefix, ctx["lang_dir"], interactive_skills=(theme == "query"))
     year = ctx["today"].year
-    footer = f'<footer class="r-footer" data-screen-only><p>© {year} {esc(d["person"]["name"])}. {esc(ui["footer"])}</p></footer>'
+    footer = f'<footer class="r-footer" data-screen-only><p>© {year} {esc(d["person"]["name"])}</p></footer>'
 
     if theme == "timeline":
         body = (
@@ -411,8 +475,8 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
             '<div class="tl-shell">'
             '<aside class="tl-side">'
             f"{header_block(d)}"
-            f'<nav class="tl-nav" data-screen-only aria-label="{esc(ui["summary"])}"><ul>{nav_links(d)}</ul></nav>'
             f"{toolbar(d, ctx)}"
+            f'<nav class="tl-nav" data-screen-only aria-label="{esc(ui["summary"])}"><ul>{nav_links(d)}</ul></nav>'
             "</aside>"
             '<main class="tl-main" id="content">'
             f"{career_chart(d, ctx)}{sections}{footer}"
@@ -465,9 +529,9 @@ def gallery(site: dict, today: dt.date) -> str:
         "<link rel=\"icon\" type=\"image/png\" href=\"../images/favicon_novo.png\">"
         "<link rel=\"stylesheet\" href=\"../assets/css/gallery.css\"></head>\n<body>\n"
         "<main><h1>Résumé designs</h1>"
-        "<p>Same content, three online designs. Every design prints the same classic two-page résumé. "
+        "<p>Same content, three online designs. Every design prints the same classic résumé. "
         "Set <code>default_theme</code> in <code>content/site.json</code> to choose the one served at the site root, then run <code>python3 build.py</code>.</p>"
-        "<p lang=\"pt-BR\">Mesmo conteúdo, três designs online. Todos imprimem o mesmo currículo clássico de duas páginas. "
+        "<p lang=\"pt-BR\">Mesmo conteúdo, três designs online. Todos imprimem o mesmo currículo clássico. "
         "Para escolher o design da raiz do site, mude <code>default_theme</code> em <code>content/site.json</code> e rode <code>python3 build.py</code>.</p>"
         f"<ul class=\"g-list\">{''.join(cards)}</ul>"
         "<p><a href=\"../\">Back to the résumé</a></p></main>\n</body>\n</html>\n"
@@ -480,9 +544,11 @@ def outputs(today: dt.date) -> dict[Path, str]:
     site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
     langs = site["languages"]
     data = {k: json.loads((CONTENT / v["content"]).read_text(encoding="utf-8")) for k, v in langs.items()}
+    sizes_file = CONTENT / "print-sizes.json"  # written by tools/make-pdfs.js
+    sizes = json.loads(sizes_file.read_text(encoding="utf-8")) if sizes_file.exists() else {}
     out: dict[Path, str] = {}
 
-    def render(theme: str, base: str, show_switcher: bool):
+    def render(theme: str, base: str):
         # base: "" for the root, "designs/<theme>" for a design preview
         for code, conf in langs.items():
             other = next(c for c in langs if c != code)
@@ -496,15 +562,19 @@ def outputs(today: dt.date) -> dict[Path, str]:
                 "lang_dir": conf["dir"],
                 "other_lang": data[other]["lang"],
                 "other_lang_href": (prefix + other_dir + "/") if other_dir else (prefix or "./"),
-                "pdf_href": prefix + conf["pdf"].replace(" ", "%20"),
-                "designs_href": prefix + "designs/",
-                "show_switcher": show_switcher,
+                "pdf_href": prefix + quote(pdf_path(conf, site["default_pages"])),
+                "site": site,
+                "sizes": sizes.get(code, {}),
+                "conf": conf,
+                "theme": theme,
+                "lang_code": code,
+                "lang_path": conf["dir"] + "/" if conf["dir"] else "",
             }
             out[ROOT / rel_dir / "index.html"] = page(theme, data[code], site, ctx)
 
-    render(site["default_theme"], "", site.get("show_design_switcher", False))
+    render(site["default_theme"], "")
     for theme in site["themes"]:
-        render(theme, f"designs/{theme}", True)
+        render(theme, f"designs/{theme}")
     out[ROOT / "designs" / "index.html"] = gallery(site, today)
     return out
 
