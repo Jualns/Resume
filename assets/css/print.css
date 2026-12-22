@@ -1,0 +1,323 @@
+/* =====================================================================
+   Printed résumé: the same for every design.
+   Classic and plain: serif type, black on white, one column.
+   The reader picks the length: <html data-pages="1|2|full">. The type size
+   for each length (--print-size) is measured by tools/make-pdfs.js, and the
+   font ships with the site so page counts do not depend on the computer.
+   ===================================================================== */
+@font-face {
+    font-family: "Resume Print";
+    src: url("../fonts/caladea-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Resume Print";
+    font-weight: 700;
+    src: url("../fonts/caladea-bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Resume Print";
+    font-style: italic;
+    src: url("../fonts/caladea-italic.woff2") format("woff2");
+}
+
+@page {
+    size: auto;
+    margin: 12mm 14mm;
+}
+
+@media print {
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    body {
+        font-family: "Resume Print", Cambria, Georgia, "Times New Roman", serif;
+        font-size: var(--print-size, 11pt);
+        line-height: 1.3;
+    }
+
+    /* Undo every screen layout */
+    body * {
+        position: static !important;
+        float: none;
+        box-shadow: none !important;
+        background: transparent !important;
+        color: #000 !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        font-family: inherit !important;
+    }
+
+    [data-screen-only],
+    .r-skip,
+    .r-icon,
+    nav,
+    footer {
+        display: none !important;
+    }
+
+    [data-print-only] {
+        display: block !important;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+
+    /* Wrappers become plain blocks */
+    .tl-shell, .tl-side, .tl-main,
+    .ed-page, .ed-main,
+    .q-page, .q-hero, .q-main,
+    .r-section, .r-jobs, .r-job, .r-skills, .r-skills__group, .r-projects, .r-project, .r-edu {
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    /* Header */
+    .r-header {
+        display: block !important;
+        text-align: center;
+        margin: 0 0 0.6em 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    .r-name {
+        font-size: 2em;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 0 0 0.2em 0;
+    }
+
+    .r-title {
+        font-size: 1.15em;
+        font-style: normal;
+        margin: 0 0 0.1em 0;
+    }
+
+    .r-tagline {
+        font-size: 0.95em;
+        margin: 0;
+    }
+
+    .r-contact {
+        display: block !important;
+        list-style: none;
+        padding: 0;
+        margin: 0.4em 0 0 0 !important;
+        font-size: 0.9em;
+    }
+
+    .r-contact__item {
+        display: inline !important;
+    }
+
+    .r-contact__item a {
+        display: inline !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    .r-contact__item + .r-contact__item::before {
+        content: " | ";
+    }
+
+    /* Sections */
+    .r-section__title {
+        font-size: 1.1em;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-bottom: 0.75pt solid #000 !important;
+        padding: 0 0 0.1em 0 !important;
+        margin: 0.9em 0 0.4em 0 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .r-summary {
+        margin: 0;
+        font-size: 1em !important;
+    }
+
+    /* Jobs and education: role, then "company · contract | dates · place".
+       One text flow, so an ATS reads the fields in the right order. */
+    .r-job,
+    .r-edu,
+    .r-project {
+        margin: 0 0 0.8em 0 !important;
+    }
+
+    .r-job__head,
+    .r-edu {
+        display: block !important;
+        break-inside: avoid;
+    }
+
+    .r-job__head {
+        break-after: avoid;
+    }
+
+    .r-job__role,
+    .r-edu__degree {
+        font-size: 1.05em;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .r-job__org,
+    .r-edu__school,
+    .r-job__when,
+    .r-edu__when {
+        display: inline !important;
+        margin: 0;
+    }
+
+    .r-job__org,
+    .r-edu__school {
+        font-style: italic;
+    }
+
+    .r-job__when::before,
+    .r-edu__when::before {
+        content: " | ";
+    }
+
+    strong {
+        font-weight: 700;
+    }
+
+    .r-job__note {
+        font-style: italic;
+    }
+
+    .r-job__points {
+        list-style: disc;
+        margin: 0.2em 0 0.2em 0 !important;
+        padding: 0 0 0 1.4em !important;
+    }
+
+    .r-job__points li {
+        margin: 0 0 0.1em 0;
+        padding: 0;
+        border: 0 !important;
+    }
+
+    .r-job__points li::before {
+        content: none !important;
+    }
+
+    .r-tech {
+        font-size: 0.9em;
+        margin: 0.1em 0 0 0;
+    }
+
+    .r-tech {
+        break-before: avoid;
+    }
+
+    .r-tech__label {
+        font-weight: 700;
+    }
+
+    /* Skills, languages: plain lines of text */
+    .r-filter {
+        display: none !important;
+    }
+
+    .r-skills__group {
+        margin: 0 0 0.2em 0 !important;
+    }
+
+    .r-skills__name {
+        display: inline;
+        font-size: 1em;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .r-skills__name::after {
+        content: ": ";
+    }
+
+    .r-skills__list,
+    .r-langs {
+        display: inline !important;
+        list-style: none;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .r-skills__list li,
+    .r-langs li {
+        display: inline !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .r-skills__list li:not(:last-child)::after,
+    .r-langs li:not(:last-child)::after {
+        content: ", ";
+    }
+
+    .r-skill {
+        all: unset;
+        display: inline;
+    }
+
+    .r-skill__count {
+        display: none !important;
+    }
+
+    /* Projects */
+    .r-project__name {
+        font-size: 1.05em;
+        font-weight: 700;
+        margin: 0;
+        break-after: avoid;
+    }
+
+    .r-project__link {
+        font-size: 0.9em;
+        margin: 0 0 0.1em 0;
+    }
+
+    .r-project__desc,
+    .r-print-note {
+        margin: 0 0 0.2em 0;
+    }
+
+    .r-print-note {
+        font-size: 0.9em;
+        font-style: italic;
+        margin-bottom: 0.4em;
+    }
+
+    /* One page: main results only; skills already list the technologies */
+    html[data-pages="1"] [data-skip-1],
+    html[data-pages="1"] .r-tech,
+    html[data-pages="1"] .r-print-note {
+        display: none !important;
+    }
+
+    html[data-pages="1"] .r-section__title {
+        margin: 0.55em 0 0.2em 0 !important;
+    }
+
+    html[data-pages="1"] .r-job,
+    html[data-pages="1"] .r-project {
+        margin-bottom: 0.4em !important;
+    }
+}

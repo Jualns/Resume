@@ -1,0 +1,114 @@
+/* Shared by every design. Theme files only style @media screen;
+   print.css styles the printed page for all of them. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3, p, ul, ol, figure {
+    margin: 0;
+}
+
+[data-print-only] {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.r-icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    vertical-align: -0.125em;
+}
+
+.r-skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: #fff;
+    color: #000;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+}
+
+.r-skip:focus {
+    top: 1rem;
+}
+
+time,
+.r-job__dates,
+.r-chart__when,
+.r-query__period {
+    font-variant-numeric: tabular-nums;
+}
+
+.r-tool__short {
+    display: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Design and page-count selectors */
+.r-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.r-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+}
+
+.r-select {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 0.25rem 0.35rem;
+    cursor: pointer;
+}
+
+.r-select option {
+    color: #14202b;
+    background: #fff;
+}
