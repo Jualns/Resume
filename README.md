@@ -19,7 +19,7 @@ Abra https://jualns.github.io/Resume/painel/ (salve nos favoritos; o site não t
 
 ## Automação
 
-Ao publicar na `new-version`, o GitHub Actions refaz as páginas e os PDFs, salva tudo no repositório e republica o site. Leva alguns minutos e é gratuito em repositório público. Se você trabalha no seu computador, rode `git pull` antes da próxima edição, porque a automação cria um commit.
+Ao publicar na `main`, o GitHub Actions refaz as páginas e os PDFs, salva tudo no repositório e republica o site. Leva alguns minutos e é gratuito em repositório público. Se você trabalha no seu computador, rode `git pull` antes da próxima edição, porque a automação cria um commit.
 
 ## Editar sem o painel
 

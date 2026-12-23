@@ -5,7 +5,7 @@ name: Update résumé
 
 on:
   push:
-    branches: [new-version, main]
+    branches: [main]
     paths: &paths
       - "content/**"
       - "assets/**"
@@ -52,7 +52,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Republish the site
         # Commits made by a workflow do not start a Pages build by themselves.
-        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'new-version'
+        if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
