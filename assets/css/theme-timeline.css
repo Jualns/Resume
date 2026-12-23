@@ -1,0 +1,675 @@
+/* Design 1 — Timeline
+   A career chart opens the page: the analyst's résumé read as a Gantt.
+   Bar colour encodes the kind of role and is reused on each job entry. */
+
+@media screen {
+    .theme-timeline {
+        --bg: #edf0f3;
+        --sheet: #ffffff;
+        --ink: #14202b;
+        --muted: #56616e;
+        --line: #d8dee5;
+        --data: #12657e;
+        --data-tint: #e3f0f4;
+        --software: #7b4f9d;
+        --software-tint: #f0e9f5;
+        --education: #a8701a;
+        --education-tint: #f7eedf;
+        --focus: #12657e;
+        --side: 19rem;
+        font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+        font-size: 100%;
+        color: var(--ink);
+        background: var(--bg);
+        scroll-behavior: smooth;
+        scroll-padding-top: 1.5rem;
+    }
+
+    .theme-timeline body {
+        line-height: 1.55;
+        font-size: 1rem;
+    }
+
+    .theme-timeline a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+    }
+
+    .theme-timeline :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    /* ---------- shell */
+    .tl-shell {
+        display: grid;
+        grid-template-columns: var(--side) minmax(0, 1fr);
+        gap: 2.5rem;
+        max-width: 78rem;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .tl-side {
+        position: sticky;
+        top: 2.5rem;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .tl-main {
+        background: var(--sheet);
+        border-radius: 10px;
+        padding: 2.75rem 3rem 2rem;
+        min-width: 0;
+    }
+
+    /* ---------- header (sidebar) */
+    .theme-timeline .r-name {
+        font-size: 2.35rem;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+    }
+
+    .theme-timeline .r-title {
+        margin-top: 0.85rem;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--data);
+        line-height: 1.35;
+    }
+
+    .theme-timeline .r-tagline {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+    }
+
+    .theme-timeline .r-contact {
+        list-style: none;
+        padding: 0;
+        margin-top: 1.5rem;
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.92rem;
+    }
+
+    .theme-timeline .r-contact__item--location {
+        color: var(--muted);
+        margin-bottom: 0.2rem;
+    }
+
+    .theme-timeline .r-contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        word-break: break-all;
+    }
+
+    .theme-timeline .r-contact a:hover span {
+        text-decoration: underline;
+    }
+
+    .theme-timeline .r-contact .r-icon {
+        color: var(--data);
+        width: 1.05em;
+        height: 1.05em;
+    }
+
+    .tl-nav ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 0.1rem;
+        border-left: 1px solid var(--line);
+    }
+
+    .tl-nav a {
+        display: block;
+        padding: 0.25rem 0 0.25rem 1rem;
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .tl-nav a:hover {
+        color: var(--ink);
+        border-left-color: var(--data);
+    }
+
+    .theme-timeline .r-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .theme-timeline .r-tool {
+        appearance: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--sheet);
+        color: var(--ink);
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        line-height: 1.2;
+    }
+
+    .theme-timeline .r-tool:hover {
+        border-color: var(--data);
+        color: var(--data);
+    }
+
+    /* ---------- career chart */
+    .r-chart {
+        --label: 14rem;
+        --when: 8.5rem;
+        display: grid;
+        grid-template-columns: var(--label) minmax(0, 1fr) var(--when);
+        grid-template-rows: auto 1.5rem auto;
+        column-gap: 1rem;
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .r-chart__caption {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+
+    .r-chart__hint {
+        font-weight: 400;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .r-chart__axis {
+        grid-column: 2;
+        grid-row: 2 / 4;
+        position: relative;
+        pointer-events: none;
+    }
+
+    .r-chart__tick {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--x);
+        font-size: 0.75rem;
+        color: var(--muted);
+        border-left: 1px dashed var(--line);
+        padding-left: 0.3rem;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .r-chart__rows {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: grid;
+        grid-template-columns: subgrid;
+        list-style: none;
+        padding: 0;
+        position: relative;
+    }
+
+    .r-chart__row {
+        display: contents;
+    }
+
+    .r-chart__link {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: center;
+        padding: 0.3rem 0;
+        text-decoration: none;
+        color: inherit;
+        border-radius: 6px;
+    }
+
+    .r-chart__label {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.9rem;
+        line-height: 1.2;
+        min-width: 0;
+    }
+
+    .r-chart__label span {
+        color: var(--muted);
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .r-chart__track {
+        position: relative;
+        height: 0.95rem;
+    }
+
+    .r-chart__bar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--left);
+        width: var(--width);
+        border-radius: 3px;
+        background: var(--kind);
+        transform-origin: left center;
+        animation: tl-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .r-chart__row:nth-child(1) .r-chart__bar { animation-delay: 360ms; }
+    .r-chart__row:nth-child(2) .r-chart__bar { animation-delay: 300ms; }
+    .r-chart__row:nth-child(3) .r-chart__bar { animation-delay: 240ms; }
+    .r-chart__row:nth-child(4) .r-chart__bar { animation-delay: 180ms; }
+    .r-chart__row:nth-child(5) .r-chart__bar { animation-delay: 120ms; }
+    .r-chart__row:nth-child(6) .r-chart__bar { animation-delay: 60ms; }
+
+    @keyframes tl-grow {
+        from { transform: scaleX(0); opacity: 0.2; }
+        to { transform: scaleX(1); opacity: 1; }
+    }
+
+    .r-chart__when {
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-align: right;
+    }
+
+    .r-chart__link:hover .r-chart__label strong,
+    .r-chart__link:focus-visible .r-chart__label strong {
+        text-decoration: underline;
+    }
+
+    .r-chart__link:hover .r-chart__bar {
+        filter: brightness(1.15);
+    }
+
+    .r-chart__row--data { --kind: var(--data); }
+    .r-chart__row--software { --kind: var(--software); }
+    .r-chart__row--education { --kind: var(--education); }
+
+    /* ---------- sections */
+    .theme-timeline .r-section + .r-section {
+        margin-top: 2.75rem;
+    }
+
+    .theme-timeline .r-section__title {
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin-bottom: 1.1rem;
+    }
+
+    .theme-timeline .r-summary {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        max-width: 44em;
+    }
+
+    /* jobs: the coloured rule repeats the chart colour */
+    .theme-timeline .r-job {
+        --kind: var(--data);
+        --tint: var(--data-tint);
+        position: relative;
+        padding: 0 0 0 1.4rem;
+        border-left: 3px solid var(--kind);
+        max-width: 46em;
+    }
+
+    .theme-timeline .r-job--software {
+        --kind: var(--software);
+        --tint: var(--software-tint);
+    }
+
+    .theme-timeline .r-job + .r-job {
+        margin-top: 2rem;
+    }
+
+    .theme-timeline .r-job__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        align-items: baseline;
+    }
+
+    .theme-timeline .r-job__role {
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .theme-timeline .r-job__org {
+        grid-column: 1;
+        font-weight: 500;
+    }
+
+    .theme-timeline .r-job__note,
+    .theme-timeline .r-job__contract {
+        font-weight: 400;
+        color: var(--muted);
+    }
+
+    .theme-timeline .r-job__when {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        text-align: right;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.45;
+    }
+
+    .theme-timeline .r-job__place {
+        display: block;
+    }
+
+    .theme-timeline .r-job__when .r-sep,
+    .theme-timeline .r-edu__when .r-sep {
+        display: none;
+    }
+
+    .theme-timeline .r-job__highlight {
+        display: inline-block;
+        margin-top: 0.6rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 4px;
+        background: var(--tint);
+        color: var(--kind);
+        font-weight: 700;
+        font-size: 0.88rem;
+    }
+
+    .theme-timeline .r-job__points {
+        margin-top: 0.75rem;
+        padding-left: 1.1rem;
+    }
+
+    .theme-timeline .r-job__points li + li {
+        margin-top: 0.35rem;
+    }
+
+    .theme-timeline .r-job__points li::marker {
+        color: var(--kind);
+    }
+
+    .theme-timeline .r-tech {
+        margin-top: 0.7rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+    }
+
+    .theme-timeline .r-tech__label {
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    /* education */
+    .theme-timeline .r-edu {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        padding-left: 1.4rem;
+        border-left: 3px solid var(--education);
+        max-width: 46em;
+    }
+
+    .theme-timeline .r-edu__degree {
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+
+    .theme-timeline .r-edu__school {
+        grid-column: 1;
+        font-weight: 500;
+    }
+
+    .theme-timeline .r-edu__when {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        text-align: right;
+        font-size: 0.88rem;
+        color: var(--muted);
+    }
+
+    .theme-timeline .r-edu__when .r-job__place {
+        display: block;
+    }
+
+    /* skills */
+    .theme-timeline .r-skills {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem 2.5rem;
+    }
+
+    .theme-timeline .r-skills__name {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+    }
+
+    .theme-timeline .r-skills__list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .theme-timeline .r-skill {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font-size: 0.88rem;
+    }
+
+    .theme-timeline .r-langs {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+    }
+
+    .theme-timeline .r-lang__level {
+        color: var(--muted);
+    }
+
+    /* projects */
+    .theme-timeline .r-projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .theme-timeline .r-project {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .theme-timeline .r-project__name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .theme-timeline .r-project__link {
+        font-size: 0.88rem;
+        word-break: break-all;
+    }
+
+    .theme-timeline .r-project .r-job__highlight {
+        align-self: flex-start;
+        margin: 0;
+        --kind: var(--data);
+        --tint: var(--data-tint);
+    }
+
+    .theme-timeline .r-project__media {
+        order: -1;
+        margin-bottom: 0.4rem;
+    }
+
+    .theme-timeline .r-project__media img {
+        border-radius: 6px;
+        border: 1px solid var(--line);
+    }
+
+    .theme-timeline .r-project .r-tech {
+        margin-top: 0;
+    }
+
+    .theme-timeline .r-footer {
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.82rem;
+        color: var(--muted);
+    }
+}
+
+/* ---------- smaller screens */
+@media screen and (max-width: 1080px) {
+    .theme-timeline .r-chart {
+        --label: 12.5rem;
+        --when: 0rem;
+    }
+
+    .theme-timeline .r-chart__when {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .tl-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .tl-side {
+        position: static;
+        gap: 1.25rem;
+    }
+
+    .tl-nav {
+        display: none;
+    }
+
+    .tl-main {
+        padding: 1.75rem 1.25rem 1.5rem;
+    }
+
+    .theme-timeline .r-contact {
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .theme-timeline .r-name {
+        font-size: 2rem;
+    }
+
+    .theme-timeline .r-chart {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-timeline .r-chart__axis {
+        grid-column: 1;
+    }
+
+    .theme-timeline .r-chart__link {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.3rem;
+        padding: 0.35rem 0;
+    }
+
+    .theme-timeline .r-chart__label {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 0.4rem;
+    }
+
+    .theme-timeline .r-job__head,
+    .theme-timeline .r-edu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-timeline .r-job__when,
+    .theme-timeline .r-edu__when {
+        grid-column: 1;
+        grid-row: auto;
+        text-align: left;
+        margin-top: 0.15rem;
+    }
+
+    .theme-timeline .r-job__place,
+    .theme-timeline .r-edu__when .r-job__place {
+        display: inline;
+    }
+
+    .theme-timeline .r-job__when .r-sep,
+    .theme-timeline .r-edu__when .r-sep {
+        display: inline;
+    }
+
+    .theme-timeline .r-job {
+        padding-left: 1rem;
+    }
+
+    .theme-timeline .r-skills,
+    .theme-timeline .r-projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .theme-timeline .r-chart__tick:nth-child(even) {
+        color: transparent;
+    }
+}
+
+/* Short windows: the sidebar scrolls by itself instead of hiding its end */
+@media screen and (min-width: 901px) {
+    .tl-side {
+        max-height: calc(100vh - 2.5rem);
+        overflow-y: auto;
+        padding: 0 0.25rem 1rem 0;
+    }
+}
+
+@media screen {
+    .theme-timeline .r-edu + .r-edu {
+        margin-top: 1.4rem;
+    }
+
+    .theme-timeline .r-edu__desc {
+        grid-column: 1 / -1;
+        margin-top: 0.4rem;
+    }
+}
