@@ -477,19 +477,16 @@
 }
 
 @media screen {
-    .theme-editorial .r-toolbar {
-        align-items: center;
+    .theme-editorial .r-edu__desc {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0.4rem;
     }
+}
 
-    .theme-editorial .r-option {
-        color: var(--muted);
-        font-size: inherit;
-    }
-
-    .theme-editorial .r-select {
-        border: 0;
-        border-bottom: 1px solid var(--muted);
-        border-radius: 0;
-        color: var(--ink);
+@media screen and (max-width: 720px) {
+    .theme-editorial .r-edu__desc {
+        grid-column: 1;
+        grid-row: auto;
     }
 }

@@ -8,10 +8,21 @@
     "skip": "Pular para o conteúdo",
     "switch_language": "English",
     "switch_language_short": "EN",
-    "print": "Imprimir / salvar PDF",
-    "download_pdf": "Baixar PDF",
     "present": "Atual",
-    "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+    "months": [
+      "Jan",
+      "Fev",
+      "Mar",
+      "Abr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Set",
+      "Out",
+      "Nov",
+      "Dez"
+    ],
     "summary": "Resumo",
     "experience": "Experiência",
     "education": "Formação",
@@ -27,15 +38,12 @@
     "filter_clear": "Mostrar todos os cargos",
     "online_note": "Imagens e a versão interativa: {url}",
     "query_comment": "carreira, mais recente primeiro",
-    "query_columns": ["cargo", "empresa", "período"],
-    "scheme_dark": "Modo escuro",
-    "scheme_light": "Modo claro",
-    "rows": "linhas",
-    "design": "Design",
-    "pages": "Páginas na impressão",
-    "pages_one": "1 página",
-    "pages_many": "{n} páginas",
-    "pages_full": "Completo"
+    "query_columns": [
+      "cargo",
+      "empresa",
+      "período"
+    ],
+    "rows": "linhas"
   },
   "person": {
     "name": "João Victor da Silva",
@@ -43,14 +51,26 @@
     "tagline": "Power BI (DAX) · SQL Avançado · Snowflake · Databricks · Python · ETL & Automação",
     "location": "Curitiba, PR · Aberto a trabalho remoto",
     "contacts": [
-      {"kind": "email", "label": "joao.victor.data@gmail.com", "href": "mailto:joao.victor.data@gmail.com"},
-      {"kind": "phone", "label": "+55 41 98771-7906", "href": "tel:+5541987717906"},
+      {
+        "kind": "email",
+        "label": "joao.victor.data@gmail.com",
+        "href": "mailto:joao.victor.data@gmail.com"
+      },
+      {
+        "kind": "phone",
+        "label": "+55 41 98771-7906",
+        "href": "tel:+5541987717906"
+      },
       {
         "kind": "linkedin",
         "label": "linkedin.com/in/joao-victor-silva",
         "href": "https://www.linkedin.com/in/joao-victor-silva/"
       },
-      {"kind": "github", "label": "github.com/Jualns", "href": "https://github.com/Jualns"}
+      {
+        "kind": "github",
+        "label": "github.com/Jualns",
+        "href": "https://github.com/Jualns"
+      }
     ]
   },
   "summary": "Analista de Dados e Analytics Engineer com 5 anos de experiência transformando dados brutos em modelos de dados, dashboards e pipelines automatizados e confiáveis para as áreas de finanças, operações, P&D e RH. Atualmente apoio o reporting executivo da ExxonMobil com Snowflake, Databricks, Power BI e Tableau. Antes disso, construí o modelo de orçamento anual e os dashboards das reuniões de diretoria da GPC Química e atuei como contractor remoto para empresas dos EUA. Formado em Matemática Aplicada, foco em resultados mensuráveis com automação, como a redução de 98% no tempo de processamento de análises laboratoriais e a economia de dois dias de trabalho manual por semana.",
@@ -64,7 +84,7 @@
       "start": "2026-07",
       "end": null,
       "kind": "data",
-      "one_page_points": 3,
+      "one_page_points": 2,
       "points": [
         "**Relatórios Executivos:** Desenvolvo dashboards executivos e processos analíticos que apoiam a tomada de decisão estratégica em um ambiente corporativo global.",
         "**Modelagem de Dados:** Projeto e mantenho modelos de dados no Snowflake e no Databricks, com foco em qualidade de dados, automação e confiabilidade dos relatórios.",
@@ -179,6 +199,7 @@
       ],
       "tech": [
         "Rust",
+        "PySpark",
         "concorrência",
         "automação de testes (Cucumber)",
         "blockchain",
@@ -199,7 +220,16 @@
         "**Migração de BI:** Liderei a migração de relatórios do Tableau para o Power BI, melhorando a governança e a usabilidade dos relatórios para os gestores de RH.",
         "**Monitoramento Proativo:** Criei aplicações em Power Apps para monitorar indicadores de desempenho e emitir alertas de risco, permitindo respostas mais rápidas aos desafios operacionais."
       ],
-      "tech": ["Power BI", "Power Apps", "Tableau", "Databricks", "Scala", "SQLite", "ETL", "análise preditiva"]
+      "tech": [
+        "Power BI",
+        "Power Apps",
+        "Tableau",
+        "Databricks",
+        "Scala",
+        "SQLite",
+        "ETL",
+        "análise preditiva"
+      ]
     }
   ],
   "education": [
@@ -212,6 +242,17 @@
       "end": "2024-11",
       "date_format": "year",
       "kind": "education"
+    },
+    {
+      "degree": "Grupo de Pesquisa em IA (CiDAMO)",
+      "school": "Universidade Federal do Paraná (UFPR)",
+      "school_short": "CiDAMO",
+      "location": "Curitiba, PR",
+      "start": "2019-08",
+      "end": "2024-12",
+      "date_format": "year",
+      "kind": "education",
+      "description": "Estudei os fundamentos da inteligência artificial e os modelos estatísticos e matemáticos por trás dela, com aplicações em imagens médicas e em séries temporais para finanças."
     }
   ],
   "skills": [
@@ -242,7 +283,15 @@
         "Git"
       ]
     },
-    {"group": "Programação", "items": ["Python (pandas, scikit-learn)", "R", "Scala", "Rust"]},
+    {
+      "group": "Programação",
+      "items": [
+        "Python (pandas, scikit-learn)",
+        "R",
+        "Scala",
+        "Rust"
+      ]
+    },
     {
       "group": "Estatística e Machine Learning",
       "items": [
@@ -266,7 +315,16 @@
       ]
     }
   ],
-  "languages": [{"name": "Português", "level": "Nativo"}, {"name": "Inglês", "level": "Fluente"}],
+  "languages": [
+    {
+      "name": "Português",
+      "level": "Nativo"
+    },
+    {
+      "name": "Inglês",
+      "level": "Fluente"
+    }
+  ],
   "projects": [
     {
       "name": "Power BI: Análise Pessoal de Peso",
@@ -274,7 +332,9 @@
       "image": "images/project/demo-personal-health.gif",
       "image_alt": "Demonstração animada do relatório de análise de peso em Power BI",
       "description": "Relatório pessoal em Power BI, alimentado por pipelines de dados automatizados, que acompanha a evolução do peso ao longo do tempo, com variação entre períodos, comparação antes/depois do treino em boxplots e filtros por horário de treino, período do dia e dia da semana.",
-      "tech": ["Power BI"]
+      "tech": [
+        "Power BI"
+      ]
     },
     {
       "name": "IA para Classificação de Imagens de Câncer de Mama",
@@ -283,7 +343,13 @@
       "url_label": "github.com/Jualns/Neoplasia-Image-Classification",
       "highlight": "≈50% mais eficiência na triagem",
       "description": "Desenvolvi, em parceria com médicos e pesquisadores, uma rede neural que identifica regiões com alta densidade de células cancerígenas em imagens histológicas de tecido mamário. Ao priorizar as imagens para revisão especializada, o modelo reduziu o tempo de triagem manual e tornou o fluxo de diagnóstico quase 50% mais eficiente.",
-      "tech": ["Python", "TensorFlow", "OpenCV", "scikit-learn", "Google Colab"]
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "OpenCV",
+        "scikit-learn",
+        "Google Colab"
+      ]
     }
   ]
 }

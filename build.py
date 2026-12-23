@@ -9,9 +9,11 @@ Edit the text in content/en.json and content/pt.json, then run this script.
 Pages produced (all paths relative, so the site works on GitHub Pages,
 a custom domain or any web server):
 
-    index.html, pt/index.html                  default design (content/site.json)
-    designs/<design>/index.html, .../pt/...    every design, for comparison
-    designs/index.html                         list of designs
+    index.html       English
+    pt/index.html    Portuguese
+
+The design is "default_theme" in content/site.json. painel/ runs this same
+file in the browser to preview edits, so keep it free of dependencies.
 
 Only the Python standard library is used.
 """
@@ -23,7 +25,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -35,28 +36,6 @@ FONTS = {
     "query": "family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap",
 }
 
-THEME_NAMES = {
-    "timeline": {"en": "Timeline", "pt": "Linha do tempo"},
-    "editorial": {"en": "Editorial", "pt": "Editorial"},
-    "query": {"en": "Query", "pt": "Consulta"},
-}
-
-THEME_BLURBS = {
-    "timeline": {
-        "en": "Career chart at the top; sticky sidebar with contact and sections.",
-        "pt": "Gráfico da carreira no topo; barra lateral fixa com contato e seções.",
-    },
-    "editorial": {
-        "en": "A typeset document: dates in the left margin, results in the right margin.",
-        "pt": "Documento tipográfico: datas na margem esquerda, resultados na margem direita.",
-    },
-    "query": {
-        "en": "Opens with a SQL query and its result table; skills filter the roles. Light and dark modes.",
-        "pt": "Abre com uma consulta SQL e a tabela de resultado; competências filtram os cargos. Modo claro e escuro.",
-    },
-}
-
-
 # --------------------------------------------------------------------------- helpers
 
 def esc(text) -> str:
@@ -66,23 +45,6 @@ def esc(text) -> str:
 def rich(text) -> str:
     """Escape text and turn **bold** into <strong>."""
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(text))
-
-
-def pdf_path(conf: dict, option: str) -> str:
-    """Repository path of the PDF for a page option. The file name never changes,
-    so an attachment always has a clean name; shorter versions live in pdf/."""
-    if option == "full":
-        return conf["pdf"]
-    folder = "1-page" if option == "1" else f"{option}-pages"
-    return f"pdf/{folder}/{conf['pdf'].split('/')[-1]}"
-
-
-def pages_label(option: str, ui: dict, sizes: dict) -> str:
-    many = lambda n: ui["pages_one"] if str(n) == "1" else ui["pages_many"].replace("{n}", str(n))  # noqa: E731
-    if option != "full":
-        return many(option)
-    count = sizes.get("full", {}).get("pages")
-    return ui["pages_full"] + (f" ({many(count)})" if count else "")
 
 
 def slug(text: str) -> str:
@@ -170,7 +132,15 @@ def header_block(d: dict) -> str:
 
 
 def tech_line(label: str, items: list[str]) -> str:
+    if not items:
+        return ""
     return f'<p class="r-tech"><span class="r-tech__label">{esc(label)}:</span> {esc(", ".join(items))}.</p>'
+
+
+def place(item: dict) -> str:
+    if not item.get("location"):
+        return ""
+    return f'<span class="r-sep" aria-hidden="true"> · </span><span class="r-job__place">{esc(item["location"])}</span>'
 
 
 def job_block(job: dict, ui: dict) -> str:
@@ -192,7 +162,7 @@ def job_block(job: dict, ui: dict) -> str:
         f'<h3 class="r-job__role">{esc(job["role"])}</h3>'
         f'<p class="r-job__org">{org}{contract}</p>'
         f'<p class="r-job__when"><span class="r-job__dates">{range_html(job, ui)}</span>'
-        f'<span class="r-sep" aria-hidden="true"> · </span><span class="r-job__place">{esc(job["location"])}</span></p>'
+        f"{place(job)}</p>"
         "</header>"
         f"{highlight}"
         f'<ul class="r-job__points">{points}</ul>'
@@ -246,13 +216,14 @@ def education_block(d: dict) -> str:
     ui = d["ui"]
     items = []
     for e in d["education"]:
+        desc = f'<p class="r-edu__desc" data-skip-1>{esc(e["description"])}</p>' if e.get("description") else ""
         items.append(
             '<article class="r-edu">'
             f'<h3 class="r-edu__degree">{esc(e["degree"])}</h3>'
             f'<p class="r-edu__school">{esc(e["school"])}</p>'
             f'<p class="r-edu__when"><span class="r-job__dates">{range_html(e, ui)}</span>'
-            f'<span class="r-sep" aria-hidden="true"> · </span><span class="r-job__place">{esc(e["location"])}</span></p>'
-            "</article>"
+            f"{place(e)}</p>"
+            f"{desc}</article>"
         )
     return section("education", ui["education"], "".join(items))
 
@@ -315,35 +286,11 @@ def nav_links(d: dict) -> str:
 
 
 def toolbar(d: dict, ctx: dict) -> str:
-    ui, site, sizes = d["ui"], ctx["site"], ctx["sizes"]
-    selectors = ""
-    if site.get("show_selectors", True):
-        designs = "".join(
-            f'<option value="{ctx["prefix"]}designs/{t}/{ctx["lang_path"]}"{" selected" if t == ctx["theme"] else ""}>'
-            f'{esc(THEME_NAMES[t][ctx["lang_code"]])}</option>'
-            for t in site["themes"]
-        )
-        pages = "".join(
-            f'<option value="{o}" data-pdf="{ctx["prefix"]}{quote(pdf_path(ctx["conf"], o))}"'
-            f'{" selected" if o == site["default_pages"] else ""}>{esc(pages_label(o, ui, sizes))}</option>'
-            for o in site["page_options"]
-        )
-        # The selectors need JavaScript, so resume.js reveals them.
-        selectors = (
-            '<div class="r-options" hidden>'
-            f'<label class="r-option"><span>{esc(ui["design"])}</span>'
-            f'<select class="r-select" data-action="design" autocomplete="off">{designs}</select></label>'
-            f'<label class="r-option"><span>{esc(ui["pages"])}</span>'
-            f'<select class="r-select" data-action="pages" autocomplete="off">{pages}</select></label></div>'
-        )
+    ui = d["ui"]
     return (
         '<div class="r-toolbar" data-screen-only>'
-        f"{selectors}"
         f'<a class="r-tool r-tool--lang" href="{ctx["other_lang_href"]}" hreflang="{ctx["other_lang"]}" lang="{ctx["other_lang"]}">'
-        f'<span class="r-tool__long">{esc(ui["switch_language"])}</span><span class="r-tool__short" aria-hidden="true">{esc(ui["switch_language_short"])}</span></a>'
-        f'<a class="r-tool r-tool--pdf" href="{ctx["pdf_href"]}" download>{esc(ui["download_pdf"])}</a>'
-        f'<button type="button" class="r-tool r-tool--print" data-action="print">{esc(ui["print"])}</button>'
-        "</div>"
+        f'{esc(ui["switch_language"])}</a></div>'
     )
 
 
@@ -415,16 +362,10 @@ def query_hero(d: dict) -> str:
 
 # --------------------------------------------------------------------------- page
 
-# Applies a saved light/dark choice before the first paint (no flash).
-SCHEME_BOOT = (
-    "<script>try{var s=localStorage.getItem('resume-scheme');"
-    "if(s==='dark'||s==='light')document.documentElement.setAttribute('data-scheme',s)}catch(e){}</script>\n"
-)
-
-# Applies the saved (or ?pages=1|2|full) print length, so Ctrl+P always follows it.
+# ?pages=1|2|full picks the print length (tools/make-pdfs.js uses it).
 PAGES_BOOT = (
     "<script>(function(){var r=document.documentElement,ok=__OPTIONS__,p=null;"
-    "try{p=new URLSearchParams(location.search).get('pages')||localStorage.getItem('resume-pages')}catch(e){}"
+    "try{p=new URLSearchParams(location.search).get('pages')}catch(e){}"
     "if(ok.indexOf(p)>-1)r.setAttribute('data-pages',p)})()</script>\n"
 )
 
@@ -460,7 +401,6 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
         f"{css_links}\n"
         + print_sizes_css(site, ctx["sizes"])
         + PAGES_BOOT.replace("__OPTIONS__", json.dumps(site["page_options"]))
-        + (SCHEME_BOOT if theme == "query" else "")
         + f'<script defer src="{prefix}assets/js/resume.js"></script>\n'
         "</head>\n"
     )
@@ -498,8 +438,6 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
             '<div class="q-bar" data-screen-only>'
             f'<nav class="q-nav" aria-label="{esc(ui["summary"])}"><ul>{nav_links(d)}</ul></nav>'
             f"{toolbar(d, ctx)}"
-            '<button type="button" class="r-tool q-scheme" data-action="scheme" aria-pressed="false">'
-            f'<span class="q-scheme__dark">{esc(ui["scheme_dark"])}</span><span class="q-scheme__light">{esc(ui["scheme_light"])}</span></button>'
             "</div>"
             f'<div class="q-hero">{header_block(d)}{query_hero(d)}</div>'
             f'<main class="q-main" id="content">{sections}</main>'
@@ -507,38 +445,6 @@ def page(theme: str, d: dict, site: dict, ctx: dict) -> str:
         )
     return head + f"<body>\n{body}\n</body>\n</html>\n"
 
-
-def gallery(site: dict, today: dt.date) -> str:
-    cards = []
-    for t in site["themes"]:
-        default = " (default)" if t == site["default_theme"] else ""
-        cards.append(
-            '<li class="g-card">'
-            f'<a class="g-card__shot" href="{t}/"><img src="previews/{t}.png" alt="Screenshot of the {esc(THEME_NAMES[t]["en"])} design" loading="lazy"></a>'
-            f'<h2>{esc(THEME_NAMES[t]["en"])}{default}</h2>'
-            f'<p>{esc(THEME_BLURBS[t]["en"])}<br><span lang="pt-BR">{esc(THEME_BLURBS[t]["pt"])}</span></p>'
-            f'<p class="g-card__links"><a href="{t}/">English</a> <a href="{t}/pt/" lang="pt-BR">Português</a></p>'
-            "</li>"
-        )
-    return (
-        "<!DOCTYPE html>\n<html lang=\"en\">\n"
-        f"{GENERATED_MARK}\n"
-        "<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        "<title>Résumé designs – João Victor da Silva</title>"
-        "<meta name=\"robots\" content=\"noindex\">"
-        "<link rel=\"icon\" type=\"image/png\" href=\"../images/favicon_novo.png\">"
-        "<link rel=\"stylesheet\" href=\"../assets/css/gallery.css\"></head>\n<body>\n"
-        "<main><h1>Résumé designs</h1>"
-        "<p>Same content, three online designs. Every design prints the same classic résumé. "
-        "Set <code>default_theme</code> in <code>content/site.json</code> to choose the one served at the site root, then run <code>python3 build.py</code>.</p>"
-        "<p lang=\"pt-BR\">Mesmo conteúdo, três designs online. Todos imprimem o mesmo currículo clássico. "
-        "Para escolher o design da raiz do site, mude <code>default_theme</code> em <code>content/site.json</code> e rode <code>python3 build.py</code>.</p>"
-        f"<ul class=\"g-list\">{''.join(cards)}</ul>"
-        "<p><a href=\"../\">Back to the résumé</a></p></main>\n</body>\n</html>\n"
-    )
-
-
-# --------------------------------------------------------------------------- build
 
 def outputs(today: dt.date) -> dict[Path, str]:
     site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
@@ -548,34 +454,19 @@ def outputs(today: dt.date) -> dict[Path, str]:
     sizes = json.loads(sizes_file.read_text(encoding="utf-8")) if sizes_file.exists() else {}
     out: dict[Path, str] = {}
 
-    def render(theme: str, base: str):
-        # base: "" for the root, "designs/<theme>" for a design preview
-        for code, conf in langs.items():
-            other = next(c for c in langs if c != code)
-            rel_dir = "/".join(p for p in (base, conf["dir"]) if p)
-            depth = len(rel_dir.split("/")) if rel_dir else 0
-            prefix = "../" * depth
-            other_dir = "/".join(p for p in (base, langs[other]["dir"]) if p)
-            ctx = {
-                "today": today,
-                "prefix": prefix,
-                "lang_dir": conf["dir"],
-                "other_lang": data[other]["lang"],
-                "other_lang_href": (prefix + other_dir + "/") if other_dir else (prefix or "./"),
-                "pdf_href": prefix + quote(pdf_path(conf, site["default_pages"])),
-                "site": site,
-                "sizes": sizes.get(code, {}),
-                "conf": conf,
-                "theme": theme,
-                "lang_code": code,
-                "lang_path": conf["dir"] + "/" if conf["dir"] else "",
-            }
-            out[ROOT / rel_dir / "index.html"] = page(theme, data[code], site, ctx)
-
-    render(site["default_theme"], "")
-    for theme in site["themes"]:
-        render(theme, f"designs/{theme}")
-    out[ROOT / "designs" / "index.html"] = gallery(site, today)
+    for code, conf in langs.items():
+        other = next(c for c in langs if c != code)
+        prefix = "../" if conf["dir"] else ""
+        other_dir = langs[other]["dir"]
+        ctx = {
+            "today": today,
+            "prefix": prefix,
+            "lang_dir": conf["dir"],
+            "other_lang": data[other]["lang"],
+            "other_lang_href": (prefix + other_dir + "/") if other_dir else (prefix or "./"),
+            "sizes": sizes.get(code, {}),
+        }
+        out[ROOT / conf["dir"] / "index.html"] = page(site["default_theme"], data[code], site, ctx)
     return out
 
 

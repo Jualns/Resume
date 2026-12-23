@@ -11,6 +11,12 @@ Fontes usadas: `index.html`, `pt/index.html`, os dois PDFs, `notes/notes.md` e v
 > - "Power Query" e "DAX" saíram das tecnologias do projeto de peso: eu os tinha deduzido, não estavam nas suas fontes.
 > - Na impressão, empresa, contrato, data e local ficam numa linha só, para o ATS ler na ordem certa.
 
+> **Atualização de 23/12/2026**, com as suas respostas:
+> - **CiDAMO** entrou na Formação, como estudo (fundamentos de IA, estatística e matemática).
+> - **GPC:** o cargo fica "Data Scientist" / "Cientista de Dados".
+> - **Brick Abode:** PySpark voltou, junto com testes automatizados (Cucumber).
+> - A versão de 1 página leva 2 bullets da ExxonMobil, para caber com o CiDAMO.
+
 ---
 
 ## 1. Diagnóstico da versão atual
@@ -112,8 +118,8 @@ Reorganizadas em 4 grupos que o recrutador de dados reconhece:
 - [ ] **Localização**: coloquei "Curitiba, Brazil · Open to remote" / "Curitiba, PR · Aberto a trabalho remoto", deduzido pelo DDD 41, pela UFPR e por Araucária. Ajuste se for outra cidade.
 - [ ] **GitHub** (`github.com/Jualns`) adicionado ao contato.
 - [ ] **"5 years of experience"**: de ago/2021 até hoje, somando os empregos (incluindo o período da GPC como Data Scientist), dá ~5 anos. As suas notas dizem "4+". Escolha um número e use o mesmo no LinkedIn.
-- [ ] **Cargo "Data Scientist" na GPC (out/2023 – ago/2024)**: nas versões antigas ele aparece como **"Data Science Intern"**. Se o cargo formal era estágio, recomendo **"Data Scientist (Internship)"** / "Cientista de Dados (Estágio)". Checagem de referência confirma o cargo formal, e a divergência pode pesar contra. Mantive como está porque é decisão sua.
-- [ ] **Brick Abode**: troquei "PySpark" por "test automation (Cucumber)", que vem da sua versão de jan/2025. Também usei "coins lost from wallets during software upgrades" e "multithreaded wallet operations", da mesma versão.
+- [x] **Cargo "Data Scientist" na GPC**: confirmado, fica como está.
+- [x] **Brick Abode**: PySpark e testes automatizados (Cucumber), confirmado.
 - [ ] **Tereos**: "with email alerts" veio da versão antiga.
 - [ ] **NIR**: "with statistical methods" veio da versão antiga ("Applied statistical methods to optimize data analysis from NIR").
 - [ ] **Número do projeto de câncer de mama**: a versão de 2025 dizia "**20% faster diagnosis**" (grupo CiDAMO), e a atual diz "**nearly 50%**". Escolha um e saiba explicar como foi medido.
@@ -126,7 +132,7 @@ Reorganizadas em 4 grupos que o recrutador de dados reconhece:
 Não recoloquei porque você pode ter tirado de propósito, mas vale considerar:
 
 1. **Gestão Inteligente: Data Analyst (mai/2023 – ago/2023)**. Cobre o intervalo entre Brick Abode (mar/2023) e GPC (out/2023) e tem bons números: macro de 30 min para segundos (−98%), otimização de 40% em consultas e DAX.
-2. **Grupo de pesquisa CiDAMO (UFPR), AI Researcher (ago/2019 – dez/2024)**: ML e otimização, imagens médicas, previsão financeira, **mentoria de 5+ pesquisadores**. Daria credibilidade ao projeto de câncer de mama e a "IA" (pode entrar como uma linha na Formação).
+2. **CiDAMO**: incluído na Formação em 23/12/2026.
 3. **GPC (BI)**: "reporting directly to the Director", "reduced pricing itemization workload by 15%", "migration of Tableau dashboards to **Power BI Embedded**".
 4. **Formação**: transferência de Matemática (2018–2022) para Matemática Aplicada (2022–2024). Hoje está como 2018 – 2024, o que é aceitável.
 5. **Seu LinkedIn (`notes/notes.md`) cita resultados que o currículo não tem**: "**20% reduction in operational/R&D expenses**" e "**spearheaded the creation of an internal AI-focused research group**". Recrutador compara os dois. Ou esses resultados entram no currículo (na experiência certa), ou saem do LinkedIn.
