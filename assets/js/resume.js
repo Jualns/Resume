@@ -4,63 +4,11 @@
 
     var root = document.documentElement;
 
-    // Color scheme toggle (used by the "query" design). Remembers the choice.
-    var STORE = "resume-scheme";
-    try {
-        var saved = localStorage.getItem(STORE);
-        if (saved === "dark" || saved === "light") root.setAttribute("data-scheme", saved);
-    } catch (e) { /* storage blocked: follow the system setting */ }
-
-    function currentScheme() {
-        var set = root.getAttribute("data-scheme");
-        if (set) return set;
-        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-
     document.addEventListener("DOMContentLoaded", function () {
-        // Print buttons
-        document.querySelectorAll('[data-action="print"]').forEach(function (btn) {
-            btn.addEventListener("click", function () { window.print(); });
-        });
-
         // Load the print font up front, so Ctrl+P never prints a fallback font.
         if (document.fonts && document.fonts.load) {
             ["", "bold ", "italic "].forEach(function (s) { document.fonts.load(s + '12px "Resume Print"'); });
         }
-
-        // Design selector: opens the same page in another design
-        document.querySelectorAll(".r-options").forEach(function (el) { el.hidden = false; });
-        document.querySelectorAll('[data-action="design"]').forEach(function (sel) {
-            sel.addEventListener("change", function () { window.location.href = sel.value; });
-        });
-
-        // Page-count selector: used by Ctrl+P, the print button and the PDF download
-        document.querySelectorAll('[data-action="pages"]').forEach(function (sel) {
-            var apply = function () {
-                root.setAttribute("data-pages", sel.value);
-                document.querySelectorAll(".r-tool--pdf").forEach(function (a) {
-                    a.setAttribute("href", sel.options[sel.selectedIndex].getAttribute("data-pdf"));
-                });
-            };
-            sel.value = root.getAttribute("data-pages");
-            apply();
-            sel.addEventListener("change", function () {
-                apply();
-                try { localStorage.setItem("resume-pages", sel.value); } catch (e) { /* ignore */ }
-            });
-        });
-
-        // Scheme toggle
-        document.querySelectorAll('[data-action="scheme"]').forEach(function (btn) {
-            var sync = function () { btn.setAttribute("aria-pressed", currentScheme() === "dark" ? "true" : "false"); };
-            sync();
-            btn.addEventListener("click", function () {
-                var next = currentScheme() === "dark" ? "light" : "dark";
-                root.setAttribute("data-scheme", next);
-                try { localStorage.setItem(STORE, next); } catch (e) { /* ignore */ }
-                sync();
-            });
-        });
 
         // Skill filter: highlight the roles that used a skill.
         var filter = document.querySelector(".r-filter");

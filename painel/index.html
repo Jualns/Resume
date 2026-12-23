@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- Painel de edição. Não tem link no currículo público. Veja "Painel" no README. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do currículo</title>
+<link rel="icon" type="image/png" href="../images/favicon_novo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/painel.css">
+<script defer src="https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.js" integrity="sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo" crossorigin="anonymous"></script>
+<script defer src="../assets/js/painel.js"></script>
+</head>
+<body>
+<header class="p-bar">
+  <h1>Painel do currículo</h1>
+  <div class="p-controls">
+    <label>Idioma
+      <select id="lang"><option value="pt">Português</option><option value="en">Inglês</option></select>
+    </label>
+    <label>Páginas
+      <select id="pages"><option value="1">1 página</option><option value="2">2 páginas</option><option value="full">Completo</option></select>
+    </label>
+    <label>Letra
+      <select id="size"></select>
+    </label>
+    <button type="button" class="p-primary" id="print" disabled>Gerar PDF</button>
+  </div>
+</header>
+
+<main class="p-main">
+  <section class="p-edit" aria-label="Informações">
+    <div class="p-publish" id="publish" hidden>
+      <p id="publish-status" role="status"></p>
+      <p id="publish-warning" class="p-warning" hidden></p>
+      <ol>
+        <li>Clique no arquivo. O texto novo é copiado e o GitHub abre no editor.</li>
+        <li>No editor, selecione tudo (Ctrl+A), cole (Ctrl+V) e clique em <b>Commit changes</b>.</li>
+      </ol>
+      <div class="p-files" id="files"></div>
+      <button type="button" class="p-link" id="discard">Descartar alterações</button>
+    </div>
+    <form id="form" autocomplete="off"></form>
+  </section>
+
+  <section class="p-view" aria-label="Prévia">
+    <div class="p-viewbar">
+      <div class="p-switch" role="group" aria-label="Tipo de prévia">
+        <button type="button" data-view="print" aria-pressed="true">PDF</button>
+        <button type="button" data-view="site" aria-pressed="false">Site</button>
+      </div>
+      <p id="status" role="status">Carregando o gerador…</p>
+    </div>
+    <iframe id="preview" title="Prévia do currículo"></iframe>
+  </section>
+</main>
+<p class="p-noprint">Para gerar o PDF, use o botão “Gerar PDF” do painel.</p>
+</body>
+</html>

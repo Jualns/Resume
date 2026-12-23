@@ -172,18 +172,6 @@
         color: var(--data);
     }
 
-    .theme-timeline .r-tool--print {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: #fff;
-    }
-
-    .theme-timeline .r-tool--print:hover {
-        background: var(--data);
-        border-color: var(--data);
-        color: #fff;
-    }
-
     /* ---------- career chart */
     .r-chart {
         --label: 14rem;
@@ -666,30 +654,22 @@
     }
 }
 
-@media screen {
-    .theme-timeline .r-options {
-        flex-direction: column;
-        width: 100%;
-        margin-bottom: 0.5rem;
-    }
-
-    .theme-timeline .r-option {
-        justify-content: space-between;
-        color: var(--muted);
-    }
-
-    .theme-timeline .r-select {
-        background: var(--sheet);
-        border-color: var(--line);
-        color: var(--ink);
-    }
-}
-
 /* Short windows: the sidebar scrolls by itself instead of hiding its end */
 @media screen and (min-width: 901px) {
     .tl-side {
         max-height: calc(100vh - 2.5rem);
         overflow-y: auto;
         padding: 0 0.25rem 1rem 0;
+    }
+}
+
+@media screen {
+    .theme-timeline .r-edu + .r-edu {
+        margin-top: 1.4rem;
+    }
+
+    .theme-timeline .r-edu__desc {
+        grid-column: 1 / -1;
+        margin-top: 0.4rem;
     }
 }

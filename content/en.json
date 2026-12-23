@@ -8,10 +8,21 @@
     "skip": "Skip to content",
     "switch_language": "Português",
     "switch_language_short": "PT",
-    "print": "Print / save PDF",
-    "download_pdf": "Download PDF",
     "present": "Present",
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
     "summary": "Summary",
     "experience": "Experience",
     "education": "Education",
@@ -27,15 +38,12 @@
     "filter_clear": "Show all roles",
     "online_note": "Images and the interactive version: {url}",
     "query_comment": "career, most recent first",
-    "query_columns": ["role", "company", "period"],
-    "scheme_dark": "Dark mode",
-    "scheme_light": "Light mode",
-    "rows": "rows",
-    "design": "Design",
-    "pages": "Pages when printing",
-    "pages_one": "1 page",
-    "pages_many": "{n} pages",
-    "pages_full": "Complete"
+    "query_columns": [
+      "role",
+      "company",
+      "period"
+    ],
+    "rows": "rows"
   },
   "person": {
     "name": "João Victor da Silva",
@@ -43,14 +51,26 @@
     "tagline": "Power BI (DAX) · Advanced SQL · Snowflake · Databricks · Python · ETL & Automation",
     "location": "Curitiba, Brazil · Open to remote",
     "contacts": [
-      {"kind": "email", "label": "joao.victor.data@gmail.com", "href": "mailto:joao.victor.data@gmail.com"},
-      {"kind": "phone", "label": "+55 41 98771-7906", "href": "tel:+5541987717906"},
+      {
+        "kind": "email",
+        "label": "joao.victor.data@gmail.com",
+        "href": "mailto:joao.victor.data@gmail.com"
+      },
+      {
+        "kind": "phone",
+        "label": "+55 41 98771-7906",
+        "href": "tel:+5541987717906"
+      },
       {
         "kind": "linkedin",
         "label": "linkedin.com/in/joao-victor-silva",
         "href": "https://www.linkedin.com/in/joao-victor-silva/"
       },
-      {"kind": "github", "label": "github.com/Jualns", "href": "https://github.com/Jualns"}
+      {
+        "kind": "github",
+        "label": "github.com/Jualns",
+        "href": "https://github.com/Jualns"
+      }
     ]
   },
   "summary": "Data Analyst and Analytics Engineer with 5 years of experience turning raw data into reliable data models, dashboards and automated pipelines for finance, operations, R&D and HR. I currently support executive reporting for ExxonMobil with Snowflake, Databricks, Power BI and Tableau. Before that, I built the annual budget model and board-meeting dashboards at GPC Química and worked as a remote contractor for U.S. companies. With a degree in Applied Mathematics, I focus on measurable automation results, such as a 98% cut in lab-analysis processing time and two days of manual work saved every week.",
@@ -64,7 +84,7 @@
       "start": "2026-07",
       "end": null,
       "kind": "data",
-      "one_page_points": 3,
+      "one_page_points": 2,
       "points": [
         "**Executive Reporting:** Develop executive dashboards and analytical processes that support strategic decision-making in a global corporate environment.",
         "**Data Modeling:** Design and maintain data models in Snowflake and Databricks, with a focus on data quality, automation and reliable reporting.",
@@ -72,7 +92,17 @@
         "**Report Validation:** Conduct user acceptance testing (UAT) to validate data accuracy and report functionality before delivery.",
         "**Applied AI:** Apply AI models to enhance analytical workflows and accelerate insight generation."
       ],
-      "tech": ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "data modeling", "data quality", "UAT", "AI"]
+      "tech": [
+        "Snowflake",
+        "Databricks",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "data modeling",
+        "data quality",
+        "UAT",
+        "AI"
+      ]
     },
     {
       "role": "Data Analyst",
@@ -88,7 +118,15 @@
         "**Leadership Partnership:** Partnered with cross-functional leaders to define key business KPIs and deliver data-driven insights for strategic decision-making.",
         "**Data Quality & Monitoring:** Ensured data integrity and performance across the BI layer by proactively troubleshooting and resolving data issues."
       ],
-      "tech": ["Snowflake", "PostgreSQL", "advanced SQL", "data modeling", "ETL", "data quality", "KPI definition"]
+      "tech": [
+        "Snowflake",
+        "PostgreSQL",
+        "advanced SQL",
+        "data modeling",
+        "ETL",
+        "data quality",
+        "KPI definition"
+      ]
     },
     {
       "role": "Business Intelligence Analyst",
@@ -159,7 +197,15 @@
         "**Critical Failures:** Worked with the team to resolve critical system failures, such as coins lost from wallets during software upgrades, and implemented automated testing workflows to prevent recurrence.",
         "**Platform Development:** Contributed to the development of the Epic Cash cryptocurrency platform in Rust, focusing on automation, feature creation and software reliability."
       ],
-      "tech": ["Rust", "concurrency", "test automation (Cucumber)", "blockchain", "Git/GitHub", "log analysis"]
+      "tech": [
+        "Rust",
+        "PySpark",
+        "concurrency",
+        "test automation (Cucumber)",
+        "blockchain",
+        "Git/GitHub",
+        "log analysis"
+      ]
     },
     {
       "role": "Data Analyst, People Analytics",
@@ -174,7 +220,16 @@
         "**BI Migration:** Led the migration of Tableau reports to Power BI, improving report governance and usability for HR managers.",
         "**Proactive Monitoring:** Created Power Apps to monitor performance indicators and raise risk alerts, enabling faster responses to operational challenges."
       ],
-      "tech": ["Power BI", "Power Apps", "Tableau", "Databricks", "Scala", "SQLite", "ETL", "predictive analytics"]
+      "tech": [
+        "Power BI",
+        "Power Apps",
+        "Tableau",
+        "Databricks",
+        "Scala",
+        "SQLite",
+        "ETL",
+        "predictive analytics"
+      ]
     }
   ],
   "education": [
@@ -187,6 +242,17 @@
       "end": "2024-11",
       "date_format": "year",
       "kind": "education"
+    },
+    {
+      "degree": "AI Research Group (CiDAMO)",
+      "school": "Federal University of Paraná (UFPR)",
+      "school_short": "CiDAMO",
+      "location": "Curitiba, Brazil",
+      "start": "2019-08",
+      "end": "2024-12",
+      "date_format": "year",
+      "kind": "education",
+      "description": "Studied the foundations of artificial intelligence and the statistical and mathematical models behind it, applying them to medical imaging and to time series for finance."
     }
   ],
   "skills": [
@@ -217,7 +283,15 @@
         "Git"
       ]
     },
-    {"group": "Programming", "items": ["Python (pandas, scikit-learn)", "R", "Scala", "Rust"]},
+    {
+      "group": "Programming",
+      "items": [
+        "Python (pandas, scikit-learn)",
+        "R",
+        "Scala",
+        "Rust"
+      ]
+    },
     {
       "group": "Statistics & Machine Learning",
       "items": [
@@ -233,10 +307,24 @@
     },
     {
       "group": "Collaboration & Leadership",
-      "items": ["Stakeholder management", "Cross-functional collaboration", "Leadership", "Project ownership"]
+      "items": [
+        "Stakeholder management",
+        "Cross-functional collaboration",
+        "Leadership",
+        "Project ownership"
+      ]
     }
   ],
-  "languages": [{"name": "Portuguese", "level": "Native"}, {"name": "English", "level": "Fluent"}],
+  "languages": [
+    {
+      "name": "Portuguese",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Fluent"
+    }
+  ],
   "projects": [
     {
       "name": "Power BI: Personal Weight Analysis",
@@ -244,7 +332,9 @@
       "image": "images/project/demo-personal-health.gif",
       "image_alt": "Animated demo of the Power BI weight analysis report",
       "description": "Personal Power BI report, fed by automated data pipelines, that tracks body-weight trends over time, with period-over-period variation, before/after-workout comparisons in box plots and filters by training time, time of day and weekday.",
-      "tech": ["Power BI"]
+      "tech": [
+        "Power BI"
+      ]
     },
     {
       "name": "AI for Breast Cancer Image Classification",
@@ -253,7 +343,13 @@
       "url_label": "github.com/Jualns/Neoplasia-Image-Classification",
       "highlight": "≈50% more efficient screening",
       "description": "Built, together with physicians and medical researchers, a neural network that identifies regions with a high density of cancer cells in histological images of breast tissue. By prioritizing images for expert review, the model reduced manual screening time and made the diagnostic workflow nearly 50% more efficient.",
-      "tech": ["Python", "TensorFlow", "OpenCV", "scikit-learn", "Google Colab"]
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "OpenCV",
+        "scikit-learn",
+        "Google Colab"
+      ]
     }
   ]
 }

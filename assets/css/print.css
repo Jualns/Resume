@@ -1,7 +1,7 @@
 /* =====================================================================
    Printed résumé: the same for every design.
    Classic and plain: serif type, black on white, one column.
-   The reader picks the length: <html data-pages="1|2|full">. The type size
+   The length is <html data-pages="1|2|full">, chosen in painel/. The type size
    for each length (--print-size) is measured by tools/make-pdfs.js, and the
    font ships with the site so page counts do not depend on the computer.
    ===================================================================== */
@@ -295,6 +295,7 @@
     }
 
     .r-project__desc,
+    .r-edu__desc,
     .r-print-note {
         margin: 0 0 0.2em 0;
     }
