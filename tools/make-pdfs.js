@@ -18,7 +18,13 @@ const site = JSON.parse(fs.readFileSync(path.join(root, 'content/site.json'), 'u
 const MIN = 8.5, MAX = 11.5, STEP = 0.1;
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.gif': 'image/gif', '.woff2': 'font/woff2' };
 
-const build = () => execFileSync('python3', ['build.py'], { cwd: root, stdio: 'inherit' });
+const build = () => {
+    try {
+        execFileSync('python3', ['build.py'], { cwd: root, stdio: 'inherit' });
+    } catch {
+        throw new Error('build.py failed; see the message above. No PDF was changed.');
+    }
+};
 const countPages = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
 
 const server = http.createServer((req, res) => {

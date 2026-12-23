@@ -1,10 +1,5 @@
 {
   "default_theme": "timeline",
-  "themes": [
-    "timeline",
-    "editorial",
-    "query"
-  ],
   "online_url": "https://jualns.github.io/Resume/",
   "repository": "Jualns/Resume",
   "branch": "main",

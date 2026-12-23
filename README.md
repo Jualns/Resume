@@ -1,97 +1,183 @@
-# Currículo – João Victor da Silva
+# Currículo como código
 
-Site do currículo em **inglês** (`/`) e **português** (`/pt/`). Funciona em qualquer navegador e **imprime** (Ctrl+P → Salvar como PDF) um currículo clássico, preto no branco, com **1 página, 2 páginas ou completo**.
+Um currículo bilíngue (português e inglês) que você edita em um só lugar e publica de graça no GitHub Pages. O site e os PDFs são gerados do mesmo conteúdo, então nunca ficam diferentes.
 
-- Online: https://jualns.github.io/Resume/
-- Painel de edição: https://jualns.github.io/Resume/painel/
+**[Ver o site](https://jualns.github.io/Resume/)** · **[Ver o painel](https://jualns.github.io/Resume/painel/)**
 
-O público vê só o currículo e um botão de idioma. Edição, escolha de páginas e PDFs ficam no painel.
+![Página do currículo](docs/site.png)
 
-## Painel
+## O que ele faz
 
-Abra https://jualns.github.io/Resume/painel/ (salve nos favoritos; o site não tem link para ele).
+- **Site** em dois idiomas, com três designs prontos.
+- **PDF** clássico, em preto e branco e com texto em uma coluna, pensado para sistemas de triagem (ATS). Sai em 1 página, 2 páginas ou completo.
+- **Painel** no navegador para editar o conteúdo, ver a prévia e gerar o PDF.
+- **Automação** gratuita: a cada mudança, o GitHub Actions refaz o site e os PDFs.
 
-- **Editar:** textos, experiências, bullets, formação, competências, projetos e o design do site. A prévia muda na hora.
-- **Gerar PDF:** escolha idioma e páginas (1, 2 ou completo) e clique em *Gerar PDF* ou use Ctrl+P. O PDF já sai com as alterações, mesmo sem publicar. Serve também para adaptar o currículo a uma vaga e depois clicar em *Descartar alterações*.
-- **Publicar:** o botão *Publicar pt.json* copia o texto novo e abre o editor do GitHub. Lá: Ctrl+A, Ctrl+V e *Commit changes*.
+Não usa banco de dados nem servidor. O gerador é um único arquivo Python, sem dependências.
 
-**Quem pode usar:** a página abre para qualquer pessoa que souber o endereço, mas só quem tem acesso ao repositório no GitHub consegue publicar. Ela não guarda senha nem token. O rascunho fica só no seu navegador.
+## Índice
 
-## Automação
+- [Usar no seu currículo (fork)](#usar-no-seu-currículo-fork)
+- [Editar informações](#editar-informações)
+- [Editar o layout](#editar-o-layout)
+- [PDFs](#pdfs)
+- [Rodar no computador](#rodar-no-computador)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Problemas comuns](#problemas-comuns)
 
-Ao publicar na `main`, o GitHub Actions refaz as páginas e os PDFs, salva tudo no repositório e republica o site. Leva alguns minutos e é gratuito em repositório público. Se você trabalha no seu computador, rode `git pull` antes da próxima edição, porque a automação cria um commit.
+## Usar no seu currículo (fork)
 
-## Editar sem o painel
+1. Clique em **Fork**, no topo desta página.
+2. No seu fork, abra a aba **Actions** e ative os workflows. O GitHub os desativa em forks.
+3. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`, e salve.
+4. Edite `content/site.json` com os seus dados:
 
-| Arquivo | O que tem |
-|---------|-----------|
-| `content/pt.json` | currículo em português e os textos da interface |
-| `content/en.json` | currículo em inglês e os textos da interface |
-| `content/site.json` | design, tamanho padrão da impressão, idiomas e nomes dos PDFs |
+   | Campo | O que colocar |
+   |-------|---------------|
+   | `repository` | `seu-usuario/seu-repositorio` |
+   | `online_url` | endereço do seu site, por exemplo `https://seu-usuario.github.io/seu-repositorio/` |
+   | `languages.*.pdf` | nome dos PDFs. Mantenha o `pt/` no início do português |
 
-Os `index.html` e os PDFs são gerados: não edite à mão. Para ver o resultado antes de enviar, rode `python3 build.py` (só precisa de Python 3).
+5. Apague o que é do autor original: os PDFs (na raiz, em `pt/` e em `pdf/`), a pasta `notes/`, as capturas em `docs/` e as imagens em `images/project/`. Troque `images/favicon_novo.png` pelo seu ícone, com o mesmo nome.
+6. Troque o conteúdo pelo seu, como explicado abaixo. Nos projetos, ajuste ou remova o campo `image`, que aponta para as imagens apagadas.
 
-### Campos úteis
+Alguns minutos depois, o site e os PDFs estarão no ar.
 
-- `points`: bullets no modelo STAR, `**Tema:** ação e contexto, resultado`. O texto entre `**` sai em negrito.
-- `one_page_points`: quantos bullets do cargo entram na versão de 1 página (os primeiros da lista). Em projetos, `"one_page": false` deixa o projeto fora dela.
-- `experience[].highlight`: resultado em número, mostrado em destaque no site (não aparece na impressão).
-- `experience[].kind`: `data` ou `software`. Define a cor no gráfico de carreira.
-- `experience[].end: null` = emprego atual ("Present" / "Atual").
-- `education[].date_format: "year"` mostra só o ano.
-- `skill_aliases` em `site.json`: liga uma competência às tecnologias dos cargos (usado pelo filtro do design *Query*).
+## Editar informações
 
-## Designs
+### Pelo painel (mais fácil)
 
-O mesmo conteúdo em três designs online. **A impressão é a mesma nos três** (`assets/css/print.css`).
+![Painel de edição](docs/painel.png)
 
-| Design | Ideia | Arquivo |
-|--------|-------|---------|
-| **Linha do tempo** `timeline` (padrão) | Gráfico de Gantt da carreira no topo; barra lateral fixa com contato. A cor de cada cargo é a mesma no gráfico e na experiência. | `assets/css/theme-timeline.css` |
-| **Editorial** `editorial` | Documento tipográfico: datas na margem esquerda, resultados (números) na margem direita. | `assets/css/theme-editorial.css` |
-| **Consulta SQL** `query` | Abre com uma consulta SQL e a tabela de resultado (resumo da carreira). Clicar numa competência destaca os cargos em que ela foi usada. O modo escuro segue o do sistema. | `assets/css/theme-query.css` |
+1. Abra `/painel/` no endereço do seu site. O currículo público não tem link para ele.
+2. Escolha o idioma e abra a seção que quer mudar. A prévia acompanha.
+3. Para só gerar um PDF, clique em **Gerar PDF**. Ele já sai com as alterações.
+4. Para atualizar o site, clique em **Publicar pt.json** (ou `en.json`). O texto é copiado e o editor do GitHub abre.
+5. No GitHub, selecione tudo (Ctrl+A), cole (Ctrl+V) e clique em **Commit changes**.
+6. Repita no outro idioma, se a informação também mudou nele.
 
-Para trocar: painel → *Site público*, ou `default_theme` em `content/site.json`.
+O painel não tem senha: qualquer pessoa com o endereço consegue abri-lo, mas só quem tem acesso ao repositório consegue publicar. Ele não guarda senha nem token, e o rascunho fica só no seu navegador.
 
-## Impressão e PDFs
+### Direto nos arquivos
 
-No painel você escolhe o tamanho. Os PDFs prontos ficam no repositório:
+1. Edite `content/pt.json` e `content/en.json`.
+2. Faça o commit na `main`. A automação cuida do resto.
+3. Se você trabalha no computador, rode `git pull` antes da próxima edição, porque a automação também faz commits.
 
-| Opção | Conteúdo | PDF em inglês | PDF em português |
-|-------|----------|---------------|------------------|
-| Completo (padrão) | tudo, letra de 11 pt, sem limite de páginas | `João Victor da Silva - Data Analyst.pdf` | `pt/João Victor da Silva - Analista de Dados.pdf` |
-| 2 páginas | tudo, letra menor | `pdf/2-pages/` | `pdf/2-pages/` |
-| 1 página | resumo, principais resultados, formação e competências | `pdf/1-page/` | `pdf/1-page/` |
+Não edite `index.html` nem os PDFs: eles são gerados e a mudança seria perdida.
 
-- O tamanho da letra de cada opção é recalculado quando o texto muda (`content/print-sizes.json`). Se o texto não couber mais em 1 ou 2 páginas, a execução em *Actions* mostra um aviso e os PDFs são gerados mesmo assim.
-- Se um visitante der Ctrl+P no site, sai o tamanho definido em `default_pages` (`content/site.json`).
-- Se o navegador colocar data e endereço nas bordas, desmarque **Cabeçalhos e rodapés** na janela de impressão. Os PDFs prontos não têm isso.
-- Para gerar no seu computador: `npm install --no-save playwright && npx playwright install chromium && node tools/make-pdfs.js`.
+<details>
+<summary>Campos que merecem explicação</summary>
 
-## Hospedagem
+| Campo | Uso |
+|-------|-----|
+| `points` | Bullets no modelo STAR: `**Tema:** situação e ação, resultado`. O texto entre `**` sai em negrito. |
+| `one_page_points` | Quantos bullets do cargo, a partir do primeiro, entram na versão de 1 página. |
+| `one_page` | Em projetos, `false` deixa o item fora da versão de 1 página. |
+| `highlight` | Resultado em destaque no site. Não sai no PDF. |
+| `kind` | `data` ou `software`. Define a cor do cargo no gráfico de carreira. |
+| `start`, `end` | Formato `AAAA-MM`. `end: null` significa emprego atual. |
+| `date_format` | `"year"` mostra só o ano. |
+| `skill_aliases` (em `site.json`) | Liga uma competência às tecnologias dos cargos, para o filtro do design `query`. |
 
-O resultado é **HTML estático**, com todos os caminhos relativos. Funciona em:
+</details>
 
-- **GitHub Pages:** como hoje, servindo a raiz da branch publicada.
-- **Domínio próprio ou subpasta do portfólio:** copie a pasta inteira (sem `painel/`, `content/`, `build.py`, `tools/` e `.github/`, se não quiser o painel lá) para dentro do site, por exemplo `/curriculo/`.
-- **VM:** qualquer servidor estático. Exemplo com Docker:
-  ```bash
-  docker run -d -p 8080:80 -v "$PWD":/usr/share/nginx/html:ro nginx:alpine
-  ```
-  Se o endereço público mudar, atualize `online_url` em `content/site.json`. Ele aparece na nota "versão interativa" da impressão.
+## Editar o layout
 
-## Estrutura
+O visual do site e o do PDF são separados. Mudar um não afeta o outro.
+
+### Trocar de design
+
+No painel, abra **Site público** e escolha o design, ou mude `default_theme` em `content/site.json`:
+
+| Design | Como é |
+|--------|--------|
+| `timeline` | Gráfico da carreira no topo e barra lateral com contato. |
+| `editorial` | Documento tipográfico, com as datas na margem. |
+| `query` | Consulta SQL com a carreira em tabela. As competências filtram os cargos. Tem modo escuro. |
+
+### Ajustar um design
+
+1. Abra `assets/css/theme-<design>.css`.
+2. Mude as cores nas variáveis do topo do arquivo, ou qualquer outra regra.
+3. Faça o commit na `main`.
+
+O PDF fica em `assets/css/print.css`.
+
+### Criar um design novo
+
+O exemplo cria o design `novo` a partir do `editorial`.
+
+1. **CSS:** copie `assets/css/theme-editorial.css` para `assets/css/theme-novo.css`. No arquivo novo, troque todos os `theme-editorial` por `theme-novo` e ajuste o visual.
+2. **Fonte:** em `build.py`, adicione o design à lista `FONTS`, com a fonte do Google Fonts:
+   ```python
+   "novo": "family=Inter:wght@400;700&display=swap",
+   ```
+   Use a mesma fonte no `font-family` do seu CSS.
+3. **Estrutura:** ainda em `build.py`, na função `page()`, reaproveite a estrutura do design que você copiou:
+   ```python
+   elif theme in ("editorial", "novo"):
+   ```
+   Para uma estrutura própria, crie um novo bloco `elif` com o HTML.
+4. **Painel:** em `assets/js/painel.js`, adicione o nome à lista `DESIGNS`:
+   ```js
+   novo: "Meu design"
+   ```
+5. **Ativar:** mude `default_theme` para `novo`.
+
+Se faltar algum passo no `build.py` ou o arquivo CSS, a geração para com uma mensagem que diz o que falta, e o site continua na versão anterior.
+
+## PDFs
+
+| Versão | Conteúdo | Onde fica |
+|--------|----------|-----------|
+| Completa | Tudo, letra de 11 pt, sem limite de páginas | raiz (inglês) e `pt/` (português) |
+| 2 páginas | Tudo, letra menor | `pdf/2-pages/` |
+| 1 página | Resumo, principais resultados, formação e competências | `pdf/1-page/` |
+
+O tamanho da letra das versões de 1 e 2 páginas é calculado para o texto caber em A4 e Letter. Se não couber, a execução em **Actions** mostra um aviso.
+
+## Rodar no computador
+
+Para gerar e ver o site, basta o Python 3:
+
+```bash
+python3 build.py
+python3 -m http.server 8000   # abra http://localhost:8000
+```
+
+Para gerar também os PDFs, você precisa do Node.js:
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node tools/make-pdfs.js
+```
+
+O resultado é HTML estático com caminhos relativos, então funciona em qualquer servidor web, inclusive em uma subpasta.
+
+## Estrutura do projeto
 
 ```
-content/            texto (EN, PT) e configuração  ← edite aqui
+content/            textos (pt.json, en.json) e configuração (site.json)
 build.py            gera as páginas
-assets/css/         base.css, print.css, theme-*.css, painel.css
-assets/js/          resume.js (filtro de competências) e painel.js
-images/             favicon e imagens dos projetos
-painel/             painel de edição (usa o build.py no navegador, via Pyodide)
-notes/              anotações e a revisão do conteúdo (revisao-curriculo.md)
-assets/fonts/       fonte da impressão (Caladea, licença OFL)
-pdf/                PDFs de 1 e 2 páginas (gerados)
-tools/make-pdfs.js  mede o tamanho da letra e gera os PDFs
-.github/workflows/  automação que roda a cada mudança
+assets/css/         base, impressão, um arquivo por design e o painel
+assets/js/          filtro de competências e painel
+assets/fonts/       fonte do PDF (Caladea, licença OFL)
+images/             ícone e imagens dos projetos
+painel/             painel de edição
+tools/make-pdfs.js  calcula o tamanho da letra e gera os PDFs
+.github/workflows/  automação
+
+index.html, pt/, pdf/   gerados, não edite
 ```
+
+## Problemas comuns
+
+| Problema | Solução |
+|----------|---------|
+| O site não atualizou | Veja a última execução na aba **Actions**. O erro aparece no passo *Build pages and PDFs*. |
+| `unknown design` | O nome em `default_theme` não está cadastrado. Veja [Criar um design novo](#criar-um-design-novo). |
+| O PDF saiu com data e endereço nas bordas | Desmarque **Cabeçalhos e rodapés** na janela de impressão. |
+| O painel avisa que o site mudou depois do rascunho | Se você já publicou o que queria, clique em **Descartar alterações**. |
+| O botão *Publicar* abre outro repositório | Corrija `repository` e `branch` em `content/site.json`. |
